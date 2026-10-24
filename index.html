@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rishit · Backend Engineer</title>
+    <meta name="description" content="Portfolio of Rishit, backend engineer. Placeholder description." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      (function () {
+        var t;
+        try { t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+  </head>
+  <body>
+    <canvas class="starfield" aria-hidden="true"></canvas>
+    <div class="cursor" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="nav__logo" href="#launch" data-scroll-to>
+        <span class="nav__mark" aria-hidden="true"></span>Rishit
+      </a>
+      <span class="nav__status mono"><i class="pulse" aria-hidden="true"></i>Open to roles</span>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#missions" data-scroll-to>Work</a>
+        <a href="#hello" data-scroll-to>About</a>
+        <a href="#contact" data-scroll-to>Contact</a>
+        <button class="theme-toggle" type="button" aria-label="Switch theme">
+          <span class="theme-toggle__orb" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <aside class="ruler" aria-label="Page sections">
+      <div class="ruler__readout mono"><span data-alt>000</span> km</div>
+      <div class="ruler__track">
+        <div class="ruler__ticks"></div>
+        <div class="ruler__marker"></div>
+        <ol class="ruler__labels"></ol>
+      </div>
+    </aside>
+
+    <main>
+      <!-- 01 · LAUNCH -->
+      <section class="hero" id="launch" data-section="Launch">
+        <div class="hero__inner">
+          <p class="eyebrow">Now tracking</p>
+          <div class="reticle">
+            <span class="reticle__corner tl"></span><span class="reticle__corner tr"></span>
+            <span class="reticle__corner bl"></span><span class="reticle__corner br"></span>
+            <h1 class="hero__title">Rishit</h1>
+            <span class="reticle__label mono">
+              <span data-lock>Acquiring</span> · RA <span data-ra>00h 00m</span> · DEC <span data-dec>+00°</span>
+            </span>
+          </div>
+          <p class="hero__sub">
+            <em>Backend engineer.</em> I build systems that stay in orbit when the traffic arrives.
+          </p>
+          <div class="hero__cue mono">Scroll to launch <span class="hero__cue-line"></span></div>
+        </div>
+      </section>
+
+      <!-- 02 · HELLO -->
+      <section class="hello section" id="hello" data-section="Hello">
+        <div class="wrap hello__grid">
+          <div class="ph ph--portrait" data-label="Portrait 4:5"></div>
+          <div>
+            <p class="eyebrow">Transmission 01</p>
+            <h2 class="display reveal">Hi, I'm Rishit.</h2>
+            <p class="lead reveal">
+              Placeholder intro. A backend engineer working with TypeScript, Node, MQTT and MongoDB. Two or three lines
+              about what you do now, what you care about, and what you want to work on next.
+            </p>
+            <div class="hello__links reveal" data-links></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · SYSTEMS (pinned) -->
+      <section class="systems" id="systems" data-section="Systems">
+        <div class="systems__pin">
+          <div class="wrap systems__grid">
+            <div class="systems__copy">
+              <p class="eyebrow">I build systems</p>
+              <ol class="systems__steps">
+                <li class="is-active"><span class="mono">01</span> Messages become services.</li>
+                <li><span class="mono">02</span> Services become systems.</li>
+                <li><span class="mono">03</span> Systems become something a team can keep building on.</li>
+              </ol>
+            </div>
+            <svg class="orrery" viewBox="-300 -300 600 600" aria-hidden="true">
+              <circle class="orrery__ring" r="110" />
+              <circle class="orrery__ring" r="185" />
+              <circle class="orrery__ring" r="260" />
+              <g class="orrery__core"><circle r="42" /><text y="5">API</text></g>
+              <g class="orrery__orbit o1"><g class="orrery__body" transform="translate(110 0)"><circle r="14" /><text y="34">queue</text></g></g>
+              <g class="orrery__orbit o2"><g class="orrery__body" transform="translate(0 -185)"><circle r="18" /><text y="40">cache</text></g></g>
+              <g class="orrery__orbit o2b"><g class="orrery__body" transform="translate(0 185)"><circle r="12" /><text y="32">worker</text></g></g>
+              <g class="orrery__orbit o3"><g class="orrery__body" transform="translate(-260 0)"><circle r="22" /><text y="46">database</text></g></g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · LAWS -->
+      <section class="laws section" id="laws" data-section="Laws">
+        <div class="wrap">
+          <p class="eyebrow">Laws of motion, revised</p>
+          <div class="laws__list" data-laws></div>
+          <div class="stats" data-stats></div>
+        </div>
+      </section>
+
+      <!-- 05 · MISSIONS (pinned, horizontal) -->
+      <section class="missions" id="missions" data-section="Missions">
+        <div class="missions__pin">
+          <div class="wrap missions__head">
+            <div>
+              <p class="eyebrow">Selected missions</p>
+              <h2 class="display">Things I've <em>launched</em>.</h2>
+            </div>
+            <div class="missions__progress mono">
+              <span data-mission-count>01</span> / <span data-mission-total>05</span>
+              <span class="missions__bar"><i></i></span>
+            </div>
+          </div>
+          <div class="missions__track" data-missions></div>
+        </div>
+      </section>
+
+      <!-- 06 · TRAJECTORY (pinned, rocket on a path) -->
+      <section class="trajectory" id="trajectory" data-section="Trajectory">
+        <div class="trajectory__pin">
+          <svg class="trajectory__svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path id="flight-path" class="trajectory__path" d="M -40 520 C 220 520 300 140 560 200 S 900 520 1240 90" />
+            <path class="trajectory__trail" d="M -40 520 C 220 520 300 140 560 200 S 900 520 1240 90" />
+          </svg>
+          <div class="rocket" aria-hidden="true">
+            <svg viewBox="0 0 64 32"><path class="rocket__flame" d="M0 16 L14 10 L14 22 Z" /><path class="rocket__body" d="M14 9 H44 C54 9 62 14 64 16 C62 18 54 23 44 23 H14 Z" /><circle class="rocket__window" cx="42" cy="16" r="3.5" /><path class="rocket__fin" d="M18 9 L12 2 H24 L28 9 Z M18 23 L12 30 H24 L28 23 Z" /></svg>
+          </div>
+          <div class="wrap trajectory__copy">
+            <p class="eyebrow">Current position</p>
+            <h2 class="display">Based in <em>India</em>.</h2>
+            <p class="mono trajectory__coords" data-coords></p>
+            <p class="lead">Placeholder line about where you are, what you are doing next, and whether you can relocate.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 · ELEMENTS -->
+      <section class="elements section" id="elements" data-section="Elements">
+        <div class="wrap">
+          <p class="eyebrow">The periodic table of my toolkit</p>
+          <h2 class="display reveal">Elements I work with.</h2>
+          <div class="elements__grid" data-elements></div>
+        </div>
+      </section>
+
+      <!-- 08 · CONTACT -->
+      <section class="contact section" id="contact" data-section="Contact">
+        <div class="horizon" aria-hidden="true"></div>
+        <div class="wrap contact__inner">
+          <p class="eyebrow">Event horizon</p>
+          <h2 class="display contact__title reveal">Building something that should <em>stay in orbit</em>? Let's talk.</h2>
+          <button class="btn copy-email" type="button">
+            <span data-email></span><span class="mono copy-email__hint">Copy</span>
+          </button>
+          <div class="contact__links" data-links></div>
+        </div>
+        <footer class="footer wrap mono">
+          <span>© <span data-year></span> Rishit</span>
+          <span>Local time <span data-clock>--:--</span> IST</span>
+          <span>Light from this page left the server <span data-light>0.000</span>s ago</span>
+        </footer>
+      </section>
+    </main>
+
+    <div class="viewer" aria-hidden="true">
+      <div class="viewer__backdrop" data-close></div>
+      <div class="viewer__panel" role="dialog" aria-modal="true" aria-label="Case study">
+        <div class="viewer__bar mono">
+          <span data-viewer-title>Mission</span>
+          <div class="viewer__actions">
+            <a data-viewer-open href="#" target="_blank" rel="noopener">Open page ↗</a>
+            <button type="button" data-close aria-label="Close case study">Close ✕</button>
+          </div>
+        </div>
+        <iframe title="Case study" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+/* Design tokens. Two themes: "Deep space" (dark) and "Star chart" (light).
+   Every colour on the site comes from these variables. */
+
+:root {
+  --f-display: 'Instrument Serif', 'Times New Roman', serif;
+  --f-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Fluid type scale (360px → 1440px) */
+  --t-xs: clamp(0.72rem, 0.69rem + 0.12vw, 0.8rem);
+  --t-sm: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+  --t-md: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --t-lg: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+  --t-xl: clamp(2rem, 1.4rem + 2.8vw, 4.25rem);
+  --t-2xl: clamp(2.6rem, 1.6rem + 4.6vw, 6.5rem);
+  --t-hero: clamp(4.5rem, 1rem + 17vw, 17rem);
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1320px;
+  --radius: 14px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+  --bg: #0b0c0f;
+  --bg-2: #111318;
+  --surface: #15171c;
+  --line: rgb(237 235 227 / 0.12);
+  --line-strong: rgb(237 235 227 / 0.28);
+  --text: #edebe3;
+  --muted: #8a8c94;
+  --accent: #c6f432;
+  --accent-ink: #0b0c0f;
+  --accent-2: #ff6b3d;
+  --star-rgb: 237, 235, 227;
+  --ph-a: #1b1e25;
+  --ph-b: #23272f;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3eee4;
+  --bg-2: #ece6da;
+  --surface: #e7e0d2;
+  --line: rgb(27 26 23 / 0.12);
+  --line-strong: rgb(27 26 23 / 0.3);
+  --text: #1b1a17;
+  --muted: #6e6a61;
+  --accent: #2f5bff;
+  --accent-ink: #f3eee4;
+  --accent-2: #e8483b;
+  --star-rgb: 27, 26, 23;
+  --ph-a: #e2dacb;
+  --ph-b: #d8cfbe;
+}

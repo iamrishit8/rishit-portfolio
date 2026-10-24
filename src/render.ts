@@ -1,4 +1,5 @@
 import { site, projects, laws, stats, elements } from './data/content';
+import { lawIcons } from './ui/icons';
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -20,7 +21,11 @@ export function renderContent() {
     laws
       .map(
         (l) => `<article class="law">
-          <p class="law__label mono">${esc(l.label)}</p>
+          <div class="law__side">
+            ${lawIcons[l.icon]}
+            <p class="law__label mono">${esc(l.label)}</p>
+            <p class="law__formula">${esc(l.formula)}</p>
+          </div>
           <p class="law__text">${esc(l.text)}</p>
         </article>`,
       )
@@ -43,8 +48,8 @@ export function renderContent() {
     '[data-missions]',
     projects
       .map(
-        (p) => `<a class="mission" href="./work/case.html?p=${p.slug}" data-case="Mission ${p.no} · ${esc(p.title)}">
-          <div class="ph ph--card" data-label="Cover 16:10"></div>
+        (p, i) => `<a class="mission" href="./work/case.html?p=${p.slug}" data-case="Mission ${p.no} · ${esc(p.title)}">
+          <div class="ph ph--card ph--art art-${i % 5}" data-label="Cover 16:10"><i class="art__planet"></i><i class="art__ring"></i><i class="art__moon"></i></div>
           <div class="mission__meta mono"><span>Mission ${p.no}</span><span>${esc(p.year)} · ${esc(p.status)}</span></div>
           <h3 class="mission__title">${esc(p.title)}</h3>
           <p class="mission__tagline">${esc(p.tagline)}</p>
@@ -73,4 +78,11 @@ export function renderContent() {
   );
 
   fill('[data-coords]', esc(site.coords));
+
+  // Each row holds its word list twice so a -50% translate loops seamlessly.
+  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((row) => {
+    const words = row.dataset.marquee!.split('|');
+    const run = words.map((w, i) => `<span class="${i % 2 ? 'mq-serif' : 'mq-wide'}">${esc(w)}</span><span class="mq-star">✦</span>`).join('');
+    row.innerHTML = `<div class="marquee__inner">${run}${run}</div>`;
+  });
 }

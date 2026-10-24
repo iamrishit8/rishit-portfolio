@@ -1,54 +1,70 @@
-/* Design tokens. Two themes: "Deep space" (dark) and "Star chart" (light).
+/* Design tokens. Two themes: "Nebula" (dark, default) and "Observatory" (light).
    Every colour on the site comes from these variables. */
 
 :root {
-  --f-display: 'Instrument Serif', 'Times New Roman', serif;
-  --f-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Four voices: wide display, editorial serif, humanist body, technical mono. */
+  --f-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --f-serif: 'DM Serif Display', 'Times New Roman', serif;
+  --f-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* Fluid type scale (360px → 1440px) */
-  --t-xs: clamp(0.72rem, 0.69rem + 0.12vw, 0.8rem);
+  --t-xs: clamp(0.68rem, 0.66rem + 0.1vw, 0.75rem);
   --t-sm: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
-  --t-md: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
-  --t-lg: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
-  --t-xl: clamp(2rem, 1.4rem + 2.8vw, 4.25rem);
-  --t-2xl: clamp(2.6rem, 1.6rem + 4.6vw, 6.5rem);
-  --t-hero: clamp(4.5rem, 1rem + 17vw, 17rem);
+  --t-md: clamp(1rem, 0.95rem + 0.25vw, 1.12rem);
+  --t-lg: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem);
+  --t-xl: clamp(1.7rem, 1.2rem + 2.2vw, 3.4rem);
+  --t-2xl: clamp(2.1rem, 1.3rem + 3.6vw, 5.2rem);
+  --t-hero: clamp(3.4rem, 0.6rem + 12vw, 12rem);
 
-  --gutter: clamp(16px, 4vw, 56px);
+  --gutter: clamp(18px, 4.5vw, 64px);
   --max: 1320px;
-  --radius: 14px;
+  --radius: 18px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: dark;
-  --bg: #0b0c0f;
-  --bg-2: #111318;
-  --surface: #15171c;
-  --line: rgb(237 235 227 / 0.12);
-  --line-strong: rgb(237 235 227 / 0.28);
-  --text: #edebe3;
-  --muted: #8a8c94;
-  --accent: #c6f432;
-  --accent-ink: #0b0c0f;
-  --accent-2: #ff6b3d;
-  --star-rgb: 237, 235, 227;
-  --ph-a: #1b1e25;
-  --ph-b: #23272f;
+  --bg: #070816;
+  --bg-2: #0c0e22;
+  --surface: #12152e;
+  --glass: rgb(18 21 46 / 0.55);
+  --line: rgb(200 205 255 / 0.1);
+  --line-strong: rgb(200 205 255 / 0.24);
+  --text: #ecebfa;
+  --muted: #8e91b5;
+  --accent: #6ee7f2;      /* plasma cyan */
+  --accent-ink: #070816;
+  --accent-2: #ff6fa8;    /* nova pink */
+  --accent-3: #ffc46b;    /* solar gold */
+  --nebula-1: #5b3bff;
+  --nebula-2: #ff4d8d;
+  --nebula-3: #00b3c7;
+  --nebula-alpha: 0.35;
+  --star-rgb: 236, 235, 250;
+  --ph-a: #141838;
+  --ph-b: #1d1446;
+  --grain: 0.07;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f3eee4;
-  --bg-2: #ece6da;
-  --surface: #e7e0d2;
-  --line: rgb(27 26 23 / 0.12);
-  --line-strong: rgb(27 26 23 / 0.3);
-  --text: #1b1a17;
-  --muted: #6e6a61;
-  --accent: #2f5bff;
-  --accent-ink: #f3eee4;
-  --accent-2: #e8483b;
-  --star-rgb: 27, 26, 23;
-  --ph-a: #e2dacb;
-  --ph-b: #d8cfbe;
+  --bg: #eef0f8;
+  --bg-2: #e5e8f4;
+  --surface: #dce1f0;
+  --glass: rgb(244 246 252 / 0.65);
+  --line: rgb(12 15 42 / 0.1);
+  --line-strong: rgb(12 15 42 / 0.24);
+  --text: #0c0f2a;
+  --muted: #5b6185;
+  --accent: #4b3bdb;      /* deep violet */
+  --accent-ink: #f4f5fb;
+  --accent-2: #d9366f;
+  --accent-3: #b86e00;
+  --nebula-1: #8b7bff;
+  --nebula-2: #ff8db5;
+  --nebula-3: #5fd3e0;
+  --nebula-alpha: 0.28;
+  --star-rgb: 12, 15, 42;
+  --ph-a: #dfe3f3;
+  --ph-b: #e9dff5;
+  --grain: 0.05;
 }

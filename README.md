@@ -17,7 +17,8 @@ npm run preview    # serve dist/
 - Vite + vanilla TypeScript (multi-page: `index.html` and `work/case.html`)
 - GSAP 3: ScrollTrigger, SplitText, MotionPathPlugin
 - Lenis for smooth wheel scrolling
-- Plain CSS with design tokens. Fonts: Instrument Serif, Geist, Geist Mono (Google Fonts)
+- Plain CSS with design tokens. Two themes: "Nebula" (dark) and "Observatory" (light)
+- Fonts (Google Fonts): Unbounded (display), DM Serif Display (serif accents and statements), Manrope (body), JetBrains Mono (labels)
 
 ## How the scroll works
 
@@ -36,7 +37,13 @@ Some sections are **pinned**: they stay fixed on screen while their timeline pla
 | Elements | Staggered periodic-table grid of tools |
 | Contact | Event-horizon ring, copy-email button, live IST clock |
 
-Also: a canvas starfield behind everything (speed follows scroll velocity), an altitude ruler on wide screens that
+Between Hello and Systems sits a two-row word marquee whose speed and direction follow scroll velocity.
+
+Illustrations are inline SVG/CSS (no image files): ringed planet and constellation in the hero, orbiting portrait frame and atom,
+orrery, a line diagram per law, a wave function, generative planet covers on each mission card, Earth and Moon on the
+trajectory, and a black hole with a spinning accretion disk behind the contact section.
+
+Also: drifting nebula glows, film grain, a canvas starfield with tinted twinkling stars and the occasional comet (speed follows scroll velocity), an altitude ruler on wide screens that
 shows progress and jumps to sections, and a trailing cursor ring on mouse devices.
 With `prefers-reduced-motion`, pins, scrubs and smooth scroll are turned off and the work track becomes a normal swipe row.
 

@@ -84,13 +84,15 @@ export const projects: Project[] = [
   },
 ];
 
-export const laws = [
-  { label: 'Law 01 · Inertia', text: 'A system at rest stays at rest. I build the thing that gets it moving.' },
-  { label: 'Law 02 · Force', text: 'Load is just force over time. I design for the spike, not the average.' },
-  { label: 'Law 03 · Reaction', text: 'Every request has an equal and opposite response. Mine come back fast.' },
-  { label: 'Law 04 · Entropy', text: 'Code drifts toward disorder. Tests, types and small diffs push back.' },
-  { label: 'Law 05 · Relativity', text: 'Latency depends on where you stand. I measure it from the user.' },
-  { label: 'Law 06 · Gravity', text: 'Good systems pull people in. Placeholder statement number six.' },
+export type LawIcon = 'inertia' | 'force' | 'reaction' | 'entropy' | 'relativity' | 'gravity';
+
+export const laws: { label: string; text: string; icon: LawIcon; formula: string }[] = [
+  { label: 'Law 01 · Inertia', icon: 'inertia', formula: 'Σ F = 0 ⇒ v = const', text: 'A system at rest stays at rest. I build the thing that gets it moving.' },
+  { label: 'Law 02 · Force', icon: 'force', formula: 'F = m · a', text: 'Load is just force over time. I design for the spike, not the average.' },
+  { label: 'Law 03 · Reaction', icon: 'reaction', formula: 'F₁₂ = −F₂₁', text: 'Every request has an equal and opposite response. Mine come back fast.' },
+  { label: 'Law 04 · Entropy', icon: 'entropy', formula: 'ΔS ≥ 0', text: 'Code drifts toward disorder. Tests, types and small diffs push back.' },
+  { label: 'Law 05 · Relativity', icon: 'relativity', formula: 'Δt′ = γ Δt', text: 'Latency depends on where you stand. I measure it from the user.' },
+  { label: 'Law 06 · Gravity', icon: 'gravity', formula: 'F = G m₁m₂ / r²', text: 'Good systems pull people in. Placeholder statement number six.' },
 ];
 
 export const stats = [

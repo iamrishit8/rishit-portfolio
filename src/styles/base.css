@@ -18,7 +18,8 @@ body {
   color: var(--text);
   font-family: var(--f-sans);
   font-size: var(--t-md);
-  line-height: 1.55;
+  font-weight: 400;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition: background-color 0.4s, color 0.4s;
@@ -114,19 +115,33 @@ p {
   font-family: var(--f-display);
   font-weight: 400;
   font-size: var(--t-2xl);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 
+/* Accent words switch voice: serif italic with a cyan→pink→gold gradient. */
 .display em,
 .hero__sub em {
+  font-family: var(--f-serif);
   font-style: italic;
-  color: var(--accent);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  padding-right: 0.06em;
+  background: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.display em {
+  font-size: 1.12em;
+  line-height: 0.9;
 }
 
 .lead {
   font-size: var(--t-lg);
-  line-height: 1.45;
+  font-weight: 300;
+  line-height: 1.5;
   color: var(--muted);
   max-width: 36ch;
   margin-top: 1.5rem;
@@ -149,6 +164,62 @@ p {
   background: var(--text);
   color: var(--bg);
   border-color: var(--text);
+}
+
+.link-pill {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+}
+
+/* Primary button: a slowly rotating conic border with a soft glow. */
+.btn--glow {
+  position: relative;
+  border: 0;
+  background: transparent;
+  isolation: isolate;
+  box-shadow: 0 0 48px -12px var(--accent-2);
+}
+
+.btn--glow::before,
+.btn--glow::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.btn--glow::before {
+  inset: 0;
+  background: conic-gradient(from var(--spin, 0deg), var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  animation: spin 6s linear infinite;
+}
+
+.btn--glow::after {
+  inset: 1.5px;
+  background: var(--bg-2);
+  transition: background-color 0.3s;
+}
+
+.btn--glow:hover {
+  background: transparent;
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.btn--glow:hover::after {
+  background: transparent;
+}
+
+@property --spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin {
+  to {
+    --spin: 360deg;
+  }
 }
 
 /* Placeholder images: swap each .ph for an <img> when real assets exist. */
@@ -175,6 +246,48 @@ p {
 }
 
 /* ---------- fixed chrome ---------- */
+
+.nebula {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nebula i {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: var(--nebula-alpha);
+  animation: drift 40s ease-in-out infinite alternate;
+}
+
+.nebula .n1 { left: -15vmax; top: -20vmax; background: radial-gradient(circle, var(--nebula-1), transparent 65%); }
+.nebula .n2 { right: -20vmax; top: 30vh; background: radial-gradient(circle, var(--nebula-2), transparent 65%); animation-duration: 52s; opacity: calc(var(--nebula-alpha) * 0.7); }
+.nebula .n3 { left: 20vw; bottom: -30vmax; background: radial-gradient(circle, var(--nebula-3), transparent 65%); animation-duration: 64s; opacity: calc(var(--nebula-alpha) * 0.6); }
+
+@keyframes drift {
+  to { transform: translate3d(8vw, 6vh, 0) scale(1.15); }
+}
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(4) infinite;
+}
+
+@keyframes grain {
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-1%, 3%); }
+}
 
 .starfield {
   position: fixed;
@@ -231,43 +344,54 @@ main {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 18px var(--gutter);
-  background: linear-gradient(to bottom, var(--bg), transparent);
+  padding: 16px var(--gutter);
 }
 
 .nav__logo {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   font-family: var(--f-display);
-  font-size: 1.5rem;
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
 .nav__mark {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent);
-  position: relative;
+  width: 26px;
+  height: 26px;
+  overflow: visible;
 }
 
-.nav__mark::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: var(--text);
+.nav__mark circle {
+  fill: var(--text);
+}
+
+.nav__mark ellipse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+.nav__logo:hover .nav__mark {
+  animation: wobble 1.2s var(--ease-out);
+}
+
+@keyframes wobble {
+  50% { transform: rotate(-30deg); }
 }
 
 .nav__status {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.7rem;
+  padding: 0.4rem 0.75rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--muted);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
 }
 
 .pulse {
@@ -292,8 +416,15 @@ main {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: clamp(0.9rem, 2vw, 2rem);
+  gap: clamp(0.9rem, 2vw, 1.8rem);
   font-size: var(--t-sm);
+  font-weight: 500;
+  padding: 5px 5px 5px clamp(14px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .nav__links a {
@@ -319,8 +450,9 @@ main {
 }
 
 .theme-toggle {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
+  background: var(--bg-2);
   border-radius: 50%;
   border: 1px solid var(--line-strong);
   display: grid;
@@ -338,8 +470,8 @@ main {
 }
 
 [data-theme='light'] .theme-toggle__orb {
-  background: var(--accent-2);
-  box-shadow: inset 0 0 0 0 var(--text), 0 0 0 4px rgb(232 72 59 / 0.18);
+  background: var(--accent-3);
+  box-shadow: inset 0 0 0 0 var(--text), 0 0 0 4px color-mix(in srgb, var(--accent-3) 25%, transparent);
 }
 
 /* Altitude ruler (desktop only) */
@@ -434,6 +566,11 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .grain,
+  .nebula i {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {

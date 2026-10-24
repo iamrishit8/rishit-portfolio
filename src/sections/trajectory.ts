@@ -13,15 +13,28 @@ export function initTrajectory(mm: gsap.MatchMedia) {
 
   const svg = section.querySelector<SVGSVGElement>('.trajectory__svg')!;
   const paths = [path, trail];
-  const landscape = { box: '0 0 1200 600', d: path.getAttribute('d')! };
+  // [cx, cy, r] for Earth and Moon, matched to where each path starts and ends.
+  const landscape = { box: '0 0 1200 600', d: path.getAttribute('d')!, earth: [40, 620, 260], moon: [1130, 120, 46] };
   // Portrait screens would crop most of a wide curve, so phones get a vertical one.
-  const portrait = { box: '0 0 600 1200', d: 'M 90 -40 C 90 320 520 260 500 600 S 100 880 150 1240' };
+  const portrait = {
+    box: '0 0 600 1200',
+    d: 'M 300 1000 C 80 860 560 760 470 560 S 90 330 440 150',
+    earth: [300, 1300, 330],
+    moon: [470, 110, 48],
+  };
 
   mm.add({ motion: '(prefers-reduced-motion: no-preference)', tall: '(max-aspect-ratio: 1/1)' }, (ctx) => {
     const { motion, tall } = ctx.conditions as { motion: boolean; tall: boolean };
     const shape = tall ? portrait : landscape;
     svg.setAttribute('viewBox', shape.box);
     paths.forEach((p) => p.setAttribute('d', shape.d));
+    section.querySelectorAll<SVGCircleElement>('[data-body]').forEach((c) => {
+      const [cx, cy, r] = c.dataset.body === 'earth' ? shape.earth : shape.moon;
+      const atmo = c.classList.contains('earth__atmo') ? 1.06 : 1;
+      c.setAttribute('cx', String(cx));
+      c.setAttribute('cy', String(cy));
+      c.setAttribute('r', String(r * atmo));
+    });
     if (!motion) return;
 
     const len = trail.getTotalLength();
@@ -34,6 +47,7 @@ export function initTrajectory(mm: gsap.MatchMedia) {
       })
       .to(rocket, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: true }, ease: 'none', duration: 1 }, 0)
       .to(trail, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0)
+      .fromTo('.moon', { scale: 0.6, transformOrigin: '50% 50%' }, { scale: 1, ease: 'none', duration: 1 }, 0)
       .from('.trajectory__copy > *', { autoAlpha: 0, y: 30, stagger: 0.05, duration: 0.3 }, 0.55);
   });
 }

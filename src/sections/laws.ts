@@ -18,7 +18,14 @@ export function initLaws(mm: gsap.MatchMedia) {
           scrollTrigger: { trigger: law, start: 'top 85%', end: 'top 40%', scrub: true },
         },
       );
-      gsap.from(law.querySelector('.law__label'), {
+      const strokes = law.querySelectorAll<SVGGeometryElement>('.draw:not([stroke-dasharray])');
+      strokes.forEach((el) => el.setAttribute('pathLength', '1'));
+      gsap.fromTo(
+        strokes,
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 1.4, stagger: 0.12, ease: 'power2.inOut', scrollTrigger: { trigger: law, start: 'top 80%' } },
+      );
+      gsap.from(law.querySelectorAll('.law__label, .law__formula'), {
         x: -24,
         autoAlpha: 0,
         duration: 0.8,

@@ -29,6 +29,8 @@ export function initHero(mm: gsap.MatchMedia) {
       return;
     }
 
+    document.querySelectorAll('.constellation polyline').forEach((l) => l.setAttribute('pathLength', '1'));
+    gsap.set('.constellation polyline', { strokeDasharray: 1 });
     const split = SplitText.create(title, { type: 'chars', mask: 'chars' });
     const corners = reticle.querySelectorAll('.reticle__corner');
     const rw = reticle.offsetWidth / 2;
@@ -45,6 +47,10 @@ export function initHero(mm: gsap.MatchMedia) {
       })
       .from(split.chars, { yPercent: 110, duration: 1.2, stagger: 0.05 }, 0.35)
       .from('.hero .eyebrow, .hero__sub, .hero__cue, .reticle__label', { autoAlpha: 0, y: 16, duration: 1, stagger: 0.08 }, 0.7)
+      .from('.planet', { y: 160, autoAlpha: 0, rotate: 8, duration: 2.2 }, 0)
+      .from('.constellation polyline', { strokeDashoffset: 1, duration: 2, ease: 'power2.inOut' }, 0.6)
+      .from('.constellation circle, .constellation text', { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%', stagger: 0.06, duration: 0.6 }, 0.5)
+      .from('.hero__orbit', { autoAlpha: 0, duration: 1.5 }, 1.2)
       .add(() => {
         lock.textContent = 'Locked';
         reticle.classList.add('is-locked');
@@ -63,6 +69,8 @@ export function initHero(mm: gsap.MatchMedia) {
         },
       })
       .to(title, { scale: mobile ? 3 : 5, autoAlpha: 0, ease: 'power2.in' }, 0)
+      .to('.planet', { yPercent: -35, scale: 1.25, ease: 'none' }, 0)
+      .to('.constellation, .hero__orbit', { autoAlpha: 0, scale: 1.4, ease: 'power1.in' }, 0)
       .to(corners, { x: (i) => (i % 2 === 0 ? -innerWidth / 3 : innerWidth / 3), y: (i) => (i < 2 ? -innerHeight / 3 : innerHeight / 3), autoAlpha: 0, ease: 'power2.in' }, 0)
       .to('.hero .eyebrow, .hero__sub, .hero__cue, .reticle__label', { autoAlpha: 0, y: -30, ease: 'none', duration: 0.4 }, 0);
 

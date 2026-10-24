@@ -95,10 +95,10 @@ p {
 .eyebrow {
   font-family: var(--f-mono);
   font-size: var(--t-xs);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.4rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -113,29 +113,25 @@ p {
 
 .display {
   font-family: var(--f-display);
-  font-weight: 400;
+  font-weight: 500;
   font-size: var(--t-2xl);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  text-transform: none;
 }
 
-/* Accent words switch voice: serif italic with a cyan→pink→gold gradient. */
+/* Accent words switch voice: italic text mono, inverted like a terminal selection. */
 .display em,
 .hero__sub em {
   font-family: var(--f-serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.01em;
-  padding-right: 0.06em;
-  background: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.display em {
-  font-size: 1.12em;
-  line-height: 0.9;
+  letter-spacing: -0.03em;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0 0.18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .lead {
@@ -153,7 +149,7 @@ p {
   align-items: center;
   gap: 0.6rem;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--radius);
   padding: 0.7rem 1.15rem;
   font-size: var(--t-sm);
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
@@ -177,7 +173,7 @@ p {
   border: 0;
   background: transparent;
   isolation: isolate;
-  box-shadow: 0 0 48px -12px var(--accent-2);
+  box-shadow: 0 0 40px -14px var(--text);
 }
 
 .btn--glow::before,
@@ -247,30 +243,15 @@ p {
 
 /* ---------- fixed chrome ---------- */
 
-.nebula {
+.dotgrid {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
-}
-
-.nebula i {
-  position: absolute;
-  width: 60vmax;
-  height: 60vmax;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: var(--nebula-alpha);
-  animation: drift 40s ease-in-out infinite alternate;
-}
-
-.nebula .n1 { left: -15vmax; top: -20vmax; background: radial-gradient(circle, var(--nebula-1), transparent 65%); }
-.nebula .n2 { right: -20vmax; top: 30vh; background: radial-gradient(circle, var(--nebula-2), transparent 65%); animation-duration: 52s; opacity: calc(var(--nebula-alpha) * 0.7); }
-.nebula .n3 { left: 20vw; bottom: -30vmax; background: radial-gradient(circle, var(--nebula-3), transparent 65%); animation-duration: 64s; opacity: calc(var(--nebula-alpha) * 0.6); }
-
-@keyframes drift {
-  to { transform: translate3d(8vw, 6vh, 0) scale(1.15); }
+  background-image: radial-gradient(circle, var(--line-strong) 1px, transparent 1.2px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 10%, transparent 75%);
+  opacity: 0.45;
 }
 
 .grain {
@@ -352,9 +333,9 @@ main {
   align-items: center;
   gap: 0.55rem;
   font-family: var(--f-display);
-  font-weight: 500;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.04em;
   line-height: 1;
 }
 
@@ -388,7 +369,7 @@ main {
   gap: 0.5rem;
   padding: 0.4rem 0.75rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius);
   color: var(--muted);
   background: var(--glass);
   backdrop-filter: blur(12px);
@@ -421,7 +402,7 @@ main {
   font-weight: 500;
   padding: 5px 5px 5px clamp(14px, 2vw, 22px);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--glass);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -566,8 +547,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain,
-  .nebula i {
+  .grain {
     animation: none;
   }
 

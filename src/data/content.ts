@@ -119,3 +119,15 @@ export const elements: [string, string, string][] = [
   ['Gt', 'Git', 'infra'],
   ['Ln', 'Linux', 'infra'],
 ];
+
+// Scale-model planets: [name, radius in model units (≈ true relative size, Jupiter/Saturn compressed), distance from the Sun in AU]
+export const planets: [string, number, number][] = [
+  ['Mercury', 6, 0.39],
+  ['Venus', 13, 0.72],
+  ['Earth', 14, 1.0],
+  ['Mars', 8, 1.52],
+  ['Jupiter', 62, 5.2],
+  ['Saturn', 52, 9.54],
+  ['Uranus', 26, 19.2],
+  ['Neptune', 25, 30.1],
+];

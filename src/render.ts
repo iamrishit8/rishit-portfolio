@@ -1,4 +1,4 @@
-import { site, projects, laws, stats, elements } from './data/content';
+import { site, projects, laws, stats, elements, planets } from './data/content';
 import { lawIcons } from './ui/icons';
 
 const esc = (s: string) =>
@@ -78,6 +78,18 @@ export function renderContent() {
   );
 
   fill('[data-coords]', esc(site.coords));
+
+  fill(
+    '[data-planets]',
+    planets
+      .map(
+        ([name, r, au]) => `<figure class="sp sp--${name.toLowerCase()}" style="--r:${r}">
+          <i class="sp__ball"></i>
+          <figcaption class="mono"><b>${name}</b><span>${au.toFixed(2)} AU</span></figcaption>
+        </figure>`,
+      )
+      .join(''),
+  );
 
   // Each row holds its word list twice so a -50% translate loops seamlessly.
   document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((row) => {

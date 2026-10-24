@@ -30,3 +30,18 @@ export function initClock() {
   tick();
   setInterval(tick, 97);
 }
+
+const PHASES = ['New', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
+
+// Eight moon phases in the footer, with tonight's highlighted.
+// Age = days since a known new moon (6 Jan 2000, 18:14 UTC) modulo the synodic month.
+export function initMoonPhases() {
+  const el = document.querySelector<HTMLElement>('[data-phases]');
+  if (!el) return;
+  const synodic = 29.530588853;
+  const age = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % synodic + synodic) % synodic;
+  const today = Math.round((age / synodic) * 8) % 8;
+  el.innerHTML =
+    PHASES.map((name, i) => `<i class="phase phase--${i}${i === today ? ' is-today' : ''}" title="${name}"></i>`).join('') +
+    `<span>Moon tonight: ${PHASES[today].toLowerCase()}</span>`;
+}

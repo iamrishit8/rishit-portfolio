@@ -17,8 +17,9 @@ npm run preview    # serve dist/
 - Vite + vanilla TypeScript (multi-page: `index.html` and `work/case.html`)
 - GSAP 3: ScrollTrigger, SplitText, MotionPathPlugin
 - Lenis for smooth wheel scrolling
-- Plain CSS with design tokens. Two themes: "Nebula" (dark) and "Observatory" (light)
-- Fonts (Google Fonts): Unbounded (display), DM Serif Display (serif accents and statements), Manrope (body), JetBrains Mono (labels)
+- Plain CSS with design tokens. Strictly black and white ("Ink" dark, "Paper" light); the only colour is on
+  celestial bodies, in their real hues (`--body-*` tokens)
+- All-monospace type (Google Fonts): Martian Mono (display), IBM Plex Mono (body, italic accents), Space Mono (labels)
 
 ## How the scroll works
 
@@ -34,16 +35,17 @@ Some sections are **pinned**: they stay fixed on screen while their timeline pla
 | Laws | Each statement brightens word by word as it scrolls up |
 | Missions | Pinned: vertical scroll moves the card track horizontally |
 | Trajectory | Pinned: a rocket follows an SVG path (vertical curve on portrait screens) |
+| Scale | Real-colour solar system to scale beside the Sun's limb; the row drifts sideways with scroll |
 | Elements | Staggered periodic-table grid of tools |
 | Contact | Event-horizon ring, copy-email button, live IST clock |
 
 Between Hello and Systems sits a two-row word marquee whose speed and direction follow scroll velocity.
 
-Illustrations are inline SVG/CSS (no image files): ringed planet and constellation in the hero, orbiting portrait frame and atom,
-orrery, a line diagram per law, a wave function, generative planet covers on each mission card, Earth and Moon on the
-trajectory, and a black hole with a spinning accretion disk behind the contact section.
+Illustrations are inline SVG/CSS (no image files): Saturn, Mars and Orion (with a red Betelgeuse) in the hero, orbiting
+portrait frame and atom, a Sun-centred orrery, a line diagram per law, a wave function, a real planet on each mission card,
+Earth and Moon on the trajectory, a black hole with a spinning accretion disk, and tonight's moon phase in the footer.
 
-Also: drifting nebula glows, film grain, a canvas starfield with tinted twinkling stars and the occasional comet (speed follows scroll velocity), an altitude ruler on wide screens that
+Also: a faint dot grid, film grain, a canvas starfield with tinted twinkling stars and the occasional comet (speed follows scroll velocity), an altitude ruler on wide screens that
 shows progress and jumps to sections, and a trailing cursor ring on mouse devices.
 With `prefers-reduced-motion`, pins, scrubs and smooth scroll are turned off and the work track becomes a normal swipe row.
 

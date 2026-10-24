@@ -1,70 +1,86 @@
-/* Design tokens. Two themes: "Nebula" (dark, default) and "Observatory" (light).
-   Every colour on the site comes from these variables. */
+/* Design tokens. The interface is strictly black and white ("Ink" dark, "Paper" light).
+   The only colour on the site belongs to celestial bodies, using their real hues (--body-*). */
 
 :root {
-  /* Four voices: wide display, editorial serif, humanist body, technical mono. */
-  --f-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
-  --f-serif: 'DM Serif Display', 'Times New Roman', serif;
-  --f-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* All-monospace stack: wide display mono, a readable text mono, a tight label mono. */
+  --f-display: 'Martian Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --f-sans: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --f-serif: 'IBM Plex Mono', ui-monospace, monospace; /* used in italic for accents */
+  --f-mono: 'Space Mono', 'JetBrains Mono', ui-monospace, monospace;
 
   /* Fluid type scale (360px → 1440px) */
-  --t-xs: clamp(0.68rem, 0.66rem + 0.1vw, 0.75rem);
-  --t-sm: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
-  --t-md: clamp(1rem, 0.95rem + 0.25vw, 1.12rem);
-  --t-lg: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem);
-  --t-xl: clamp(1.7rem, 1.2rem + 2.2vw, 3.4rem);
-  --t-2xl: clamp(2.1rem, 1.3rem + 3.6vw, 5.2rem);
-  --t-hero: clamp(3.4rem, 0.6rem + 12vw, 12rem);
+  --t-xs: clamp(0.66rem, 0.64rem + 0.1vw, 0.72rem);
+  --t-sm: clamp(0.8rem, 0.78rem + 0.12vw, 0.88rem);
+  --t-md: clamp(0.92rem, 0.88rem + 0.2vw, 1.02rem);
+  --t-lg: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem);
+  --t-xl: clamp(1.45rem, 1.05rem + 1.8vw, 2.8rem);
+  --t-2xl: clamp(1.8rem, 1.1rem + 3vw, 4.4rem);
+  --t-hero: clamp(3rem, 0.4rem + 11vw, 10.5rem);
 
   --gutter: clamp(18px, 4.5vw, 64px);
   --max: 1320px;
-  --radius: 18px;
+  --radius: 4px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
+  /* Celestial bodies: fixed real colours, identical in both themes. */
+  --body-sun: #ffd23f;
+  --body-sun-2: #ff7b1c;
+  --body-mercury: #a8a29e;
+  --body-venus: #e8c27a;
+  --body-earth: #2f6fd6;
+  --body-earth-2: #3fa66b;
+  --body-moon: #d6d6d2;
+  --body-moon-2: #7d7d78;
+  --body-mars: #e0633a;
+  --body-mars-2: #8f2a12;
+  --body-jupiter: #d9a877;
+  --body-jupiter-2: #9c6b4a;
+  --body-saturn: #ead2a4;
+  --body-saturn-2: #b08a5a;
+  --body-uranus: #a5e3e6;
+  --body-neptune: #4a6ff5;
+  --body-neptune-2: #1d2f8f;
+  --hole: #000;
+
   color-scheme: dark;
-  --bg: #070816;
-  --bg-2: #0c0e22;
-  --surface: #12152e;
-  --glass: rgb(18 21 46 / 0.55);
-  --line: rgb(200 205 255 / 0.1);
-  --line-strong: rgb(200 205 255 / 0.24);
-  --text: #ecebfa;
-  --muted: #8e91b5;
-  --accent: #6ee7f2;      /* plasma cyan */
-  --accent-ink: #070816;
-  --accent-2: #ff6fa8;    /* nova pink */
-  --accent-3: #ffc46b;    /* solar gold */
-  --nebula-1: #5b3bff;
-  --nebula-2: #ff4d8d;
-  --nebula-3: #00b3c7;
-  --nebula-alpha: 0.35;
-  --star-rgb: 236, 235, 250;
-  --ph-a: #141838;
-  --ph-b: #1d1446;
-  --grain: 0.07;
+  --bg: #050505;
+  --bg-2: #0c0c0c;
+  --surface: #141414;
+  --glass: rgb(12 12 12 / 0.6);
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.26);
+  --text: #f4f4f2;
+  --muted: #8b8b88;
+  --accent: #f4f4f2;
+  --accent-ink: #050505;
+  --accent-2: #a3a3a0;
+  --accent-3: #f4f4f2;
+  --nebula-1: #3a3a3a;
+  --nebula-3: #2a2a2a;
+  --star-rgb: 244, 244, 242;
+  --ph-a: #0e0e0e;
+  --ph-b: #161616;
+  --grain: 0.06;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #eef0f8;
-  --bg-2: #e5e8f4;
-  --surface: #dce1f0;
-  --glass: rgb(244 246 252 / 0.65);
-  --line: rgb(12 15 42 / 0.1);
-  --line-strong: rgb(12 15 42 / 0.24);
-  --text: #0c0f2a;
-  --muted: #5b6185;
-  --accent: #4b3bdb;      /* deep violet */
-  --accent-ink: #f4f5fb;
-  --accent-2: #d9366f;
-  --accent-3: #b86e00;
-  --nebula-1: #8b7bff;
-  --nebula-2: #ff8db5;
-  --nebula-3: #5fd3e0;
-  --nebula-alpha: 0.28;
-  --star-rgb: 12, 15, 42;
-  --ph-a: #dfe3f3;
-  --ph-b: #e9dff5;
+  --bg: #f7f7f5;
+  --bg-2: #efefec;
+  --surface: #e6e6e2;
+  --glass: rgb(247 247 245 / 0.7);
+  --line: rgb(0 0 0 / 0.1);
+  --line-strong: rgb(0 0 0 / 0.28);
+  --text: #0a0a0a;
+  --muted: #6b6b68;
+  --accent: #0a0a0a;
+  --accent-ink: #f7f7f5;
+  --accent-2: #5c5c59;
+  --accent-3: #0a0a0a;
+  --nebula-1: #c9c9c5;
+  --nebula-3: #d9d9d5;
+  --star-rgb: 10, 10, 10;
+  --ph-a: #ececea;
+  --ph-b: #e2e2df;
   --grain: 0.05;
 }

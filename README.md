@@ -1,7 +1,7 @@
 # rishit-portfolio
 
 Personal portfolio. One long scroll-driven page with a space / physics theme, dark and light themes, and a slide-up case study viewer.
-Every piece of copy and every image is a **placeholder** for now.
+Copy comes from Rishit's resume (November 2026). The portrait is still a monogram until a photo is added.
 
 ## Run
 
@@ -36,6 +36,7 @@ Some sections are **pinned**: they stay fixed on screen while their timeline pla
 | Missions | Pinned: vertical scroll moves the card track horizontally |
 | Trajectory | Pinned: a rocket follows an SVG path (vertical curve on portrait screens) |
 | Scale | Real-colour solar system to scale beside the Sun's limb; the row drifts sideways with scroll |
+| Flight log | Experience and education timeline with a sticky heading |
 | Elements | Staggered periodic-table grid of tools |
 | Contact | Event-horizon ring, copy-email button, live IST clock |
 
@@ -51,7 +52,8 @@ With `prefers-reduced-motion`, pins, scrubs and smooth scroll are turned off and
 
 ## Where to edit
 
-- **Content**: `src/data/content.ts` (name, email, links, projects, laws, stats, toolkit)
+- **Content**: `src/data/content.ts` (name, email, links, projects, experience, laws, stats, toolkit)
+- **Resume**: `public/resume.pdf` (linked from the nav links, flight log and contact)
 - **Colours / type scale**: `src/styles/tokens.css` (dark is the default, light is `[data-theme='light']`)
 - **Placeholder images**: elements with class `ph` in `index.html`, `src/render.ts` and `src/case.ts`. Swap them for `<img>`.
 - **Case studies**: one template, `work/case.html?p=<slug>`, rendered by `src/case.ts`

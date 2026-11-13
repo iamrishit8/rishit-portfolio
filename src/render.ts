@@ -1,4 +1,4 @@
-import { site, projects, laws, stats, elements, planets } from './data/content';
+import { site, projects, laws, stats, elements, planets, experience } from './data/content';
 import { lawIcons } from './ui/icons';
 
 const esc = (s: string) =>
@@ -37,7 +37,7 @@ export function renderContent() {
     stats
       .map(
         (s) => `<div class="stat">
-          <p class="stat__value"><span data-count="${s.value}" data-decimals="${s.decimals ?? 0}">0</span>${esc(s.suffix)}</p>
+          <p class="stat__value">${esc(s.prefix ?? '')}<span data-count="${s.value}" data-decimals="${s.decimals ?? 0}">0</span>${esc(s.suffix)}</p>
           <p class="stat__label mono">${esc(s.label)}</p>
         </div>`,
       )
@@ -78,6 +78,22 @@ export function renderContent() {
   );
 
   fill('[data-coords]', esc(site.coords));
+
+  fill(
+    '[data-experience]',
+    experience
+      .map(
+        (e, i) => `<li class="log__item">
+          <span class="log__dot" aria-hidden="true"></span>
+          <p class="log__when mono">T+${String(i).padStart(2, '0')} · ${esc(e.when)}</p>
+          <h3 class="log__org">${esc(e.org)}</h3>
+          <p class="log__role">${esc(e.role)}</p>
+          <ul class="log__points">${e.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>
+          <ul class="mission__stack mono">${e.stack.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </li>`,
+      )
+      .join(''),
+  );
 
   fill(
     '[data-planets]',

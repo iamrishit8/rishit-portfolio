@@ -1,5 +1,5 @@
 // All site copy lives here, so content changes never touch layout code.
-// Source: Rishit's resume (November 2026).
+// Source: Rishit's resume (December 2026).
 
 export interface Project {
   slug: string;
@@ -39,19 +39,20 @@ export const projects: Project[] = [
     year: '2026',
     role: 'Design, backend and frontend',
     status: 'Live',
-    stack: ['Node.js', 'Express', 'MongoDB', 'Socket.io', 'React', 'TypeScript'],
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Redis', 'Gemini API'],
     summary:
       'Students post anonymously inside their own campus. The hard part is keeping identities private and campuses sealed off from each other while the feed stays real-time.',
     built: [
-      'A layered Express backend (route, middleware, controller, service, repository) with 105 REST endpoints and a Socket.io real-time layer. Every MongoDB collection, query and index is scoped by campus, and cross-campus reads return 404 instead of 403.',
-      'Credentials live in a separate collection that feature code never touches, and a response serializer makes sure raw like, bookmark and vote lists never leave the server. Clients only see counts and per-viewer flags.',
-      'Authentication end to end: 15-minute in-memory JWT access tokens, bcrypt-hashed refresh tokens rotated in httpOnly cookies with reuse detection, and HMAC-hashed, rate-limited email OTPs.',
-      'A fail-safe moderation pipeline that combines keyword filters with the Gemini API for toxicity scoring, and holds content for review instead of letting it through when the model is slow or down.',
+      'A layered Express backend with 100+ REST endpoints and Zod request validation. MongoDB queries and indexes are scoped by campus, so each college\'s data stays isolated.',
+      'Real-time DMs and notifications over Socket.io, scaling across server instances with a Redis adapter.',
+      'Authentication end to end: 15-minute JWT access tokens, bcrypt-hashed refresh tokens rotated atomically in httpOnly cookies, and HMAC-hashed, rate-limited email OTPs.',
+      'User identities live in a separate collection, so a pseudonym cannot be linked back to an email, even by admins.',
+      'A Gemini-based moderation pipeline that fails safe: when the model is down, content is held for review instead of going out.',
     ],
     metrics: [
-      ['105', 'REST endpoints'],
+      ['100+', 'REST endpoints'],
       ['15 min', 'Access-token lifetime'],
-      ['404', 'For cross-campus reads, not 403'],
+      ['0', 'Ways to link a pseudonym to an email'],
     ],
     links: [
       { label: 'Live site', href: 'https://whispernet-ten.vercel.app/' },
@@ -59,28 +60,28 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'ricfey',
+    slug: 'amoeba',
     no: '02',
-    title: 'Ricfey',
-    tagline: 'A personalised AI course generator that adapts to how you learn.',
+    title: 'Amoeba',
+    tagline: 'An in-browser codebase explainer. No backend, no uploads.',
     year: '2026',
-    role: 'Design, backend and frontend',
-    status: 'In progress',
-    stack: ['Bun', 'Fastify', 'TypeScript', 'MongoDB', 'React', 'Razorpay'],
+    role: 'Design and frontend',
+    status: 'Live',
+    stack: ['React', 'TypeScript', 'Vite', 'Web Workers', 'Tree-sitter (WASM)', 'IndexedDB', 'Cytoscape.js'],
     summary:
-      'A learner sets a goal and a deadline, and Ricfey builds a day-by-day course, then rewrites the upcoming days around whatever the quizzes show they are weak at.',
+      'Drop in a codebase and Amoeba turns it into interactive views of its architecture, dependencies, request flows and data models. Everything runs in the browser, so the code never leaves the device.',
     built: [
-      'A provider-agnostic LLM layer with daily call and token caps, schema-validated output, and a second, cheaper model as a review step. I measured the real cost per course-day (about $0.006 to $0.028) and priced credits from it.',
-      'An adaptive placement test that uses a staircase difficulty algorithm, and a re-planning engine that rewrites upcoming days around weak topics inside a single MongoDB transaction.',
-      'An append-only, double-entry credits ledger on MongoDB transactions with idempotency keys.',
-      'Razorpay integration with HMAC-verified checkout and exactly-once webhook handling.',
+      'A static web app that turns an uploaded codebase into interactive views of architecture, dependencies, request flows and data models, with no backend.',
+      'A parallel analysis pipeline on Web Workers using Tree-sitter (13 languages) and the TypeScript Compiler API. It analyses a 10,000-file codebase in about 7 seconds.',
+      'Detection of 14 frameworks, and data models reconstructed from 11 ORM and SQL sources. Every inference links to its source line with a confidence label.',
+      'Code stays fully on-device, enforced by a strict Content-Security-Policy. Git history is analysed in the browser with isomorphic-git.',
     ],
     metrics: [
-      ['$0.006', 'Lowest measured LLM cost per course-day'],
-      ['1', 'Transaction per re-plan'],
-      ['2×', 'Entries per credit movement (double-entry)'],
+      ['~7 s', '10,000 files analysed'],
+      ['13', 'Languages parsed'],
+      ['0', 'Bytes of code leave the device'],
     ],
-    links: [{ label: 'Source', href: 'https://github.com/iamrishit8/ricfey' }],
+    links: [{ label: 'Live site', href: 'https://amoeba-ten.vercel.app/' }],
   },
   {
     slug: 'factos',
@@ -113,18 +114,17 @@ export const projects: Project[] = [
     year: '2026',
     role: 'Web developer intern',
     status: 'Shipped',
-    stack: ['React', 'Redux Toolkit', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
     summary:
       'An AI education platform with courses, live webinars and assessments. I worked across the React frontend and the Express backend.',
     built: [
-      'Features for courses, live webinars and assessments using React and Redux Toolkit.',
-      'Feature-sliced React interfaces with Lexical rich-text editing for content workflows.',
-      'A modular Express backend with JWT authentication, MongoDB, and Razorpay payments.',
+      'React and TypeScript interfaces covering courses, live webinars and assessments.',
+      'A modular Express.js backend with JWT authentication and MongoDB.',
     ],
     metrics: [
       ['3', 'Product areas: courses, webinars, assessments'],
       ['JWT', 'Authentication'],
-      ['Razorpay', 'Payments'],
+      ['Express', 'Modular backend'],
     ],
     links: [],
   },
@@ -137,8 +137,8 @@ export const experience = [
     role: 'Backend Developer Intern',
     stack: ['TypeScript', 'Node.js', 'MQTT', 'MongoDB'],
     points: [
-      'Backend services for FactOS, an industrial IoT platform: MQTT machine-data ingestion and processing.',
-      'HTTP APIs and MongoDB services with Mongoose and the aggregation framework.',
+      'Backend services and APIs in TypeScript and Node.js for FactOS, an Industrial IoT platform used in factory automation, including MQTT ingestion of live machine data.',
+      'MongoDB-backed services with Mongoose and multi-stage aggregation pipelines for production and operational reporting.',
       'A custom MCP server that lets LLM clients read and write FactOS data through its internal APIs.',
     ],
   },
@@ -146,11 +146,10 @@ export const experience = [
     when: 'May 2026 – Aug 2026',
     org: 'Smarrtif AI',
     role: 'Web Developer Intern',
-    stack: ['React', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB'],
+    stack: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB'],
     points: [
-      'Courses, live webinars and assessments for an AI education platform, in React and Redux Toolkit.',
-      'Feature-sliced interfaces with Lexical rich-text editing.',
-      'A modular Express backend with JWT auth, MongoDB and Razorpay payments.',
+      'React and TypeScript interfaces for a full-stack AI education platform: courses, live webinars and assessments.',
+      'A modular Express.js backend with JWT authentication and MongoDB.',
     ],
   },
   {
@@ -158,25 +157,25 @@ export const experience = [
     org: 'Amity University, Noida',
     role: 'B.Tech, Information Technology',
     stack: ['7.45 CGPA'],
-    points: ['Networking, OOP, computer architecture, DBMS and operating systems.'],
+    points: ['Operating Systems, DBMS, Computer Networks and OOP.'],
   },
 ];
 
 export type LawIcon = 'inertia' | 'force' | 'reaction' | 'entropy' | 'relativity' | 'gravity';
 
 export const laws: { label: string; text: string; icon: LawIcon; formula: string }[] = [
-  { label: 'Law 01 · Inertia', icon: 'inertia', formula: 'Σ F = 0 ⇒ v = const', text: 'Fail safe, not open. If the moderation model is slow or down, posts wait for review instead of sliding through.' },
-  { label: 'Law 02 · Force', icon: 'force', formula: 'F = m · a', text: 'Measure, then price. I measured LLM cost per course-day and set credit prices from the real number.' },
-  { label: 'Law 03 · Reaction', icon: 'reaction', formula: 'F₁₂ = −F₂₁', text: 'Every payment event lands exactly once. Idempotency keys and HMAC-verified webhooks see to it.' },
-  { label: 'Law 04 · Entropy', icon: 'entropy', formula: 'ΔS ≥ 0', text: 'Layers hold disorder back: route, middleware, controller, service, repository. 105 endpoints, one shape.' },
-  { label: 'Law 05 · Relativity', icon: 'relativity', formula: 'Δt′ = γ Δt', text: 'What you can see depends on where you stand. A cross-campus read gets a 404, not a 403.' },
-  { label: 'Law 06 · Gravity', icon: 'gravity', formula: 'F = G m₁m₂ / r²', text: 'Money is a ledger, never a number. Append-only, double-entry, inside a transaction.' },
+  { label: 'Law 01 · Inertia', icon: 'inertia', formula: 'Σ F = 0 ⇒ v = const', text: 'Fail safe, not open. If the moderation model is down, posts wait for review instead of sliding through.' },
+  { label: 'Law 02 · Force', icon: 'force', formula: 'F = m · a', text: 'Split the work and apply it in parallel. Web Workers analyse 10,000 files in about 7 seconds.' },
+  { label: 'Law 03 · Reaction', icon: 'reaction', formula: 'F₁₂ = −F₂₁', text: 'Every refresh token is rotated atomically. Use one, and its replacement is issued in the same move.' },
+  { label: 'Law 04 · Entropy', icon: 'entropy', formula: 'ΔS ≥ 0', text: 'Layers hold disorder back. 100+ endpoints, validated with Zod, each one the same shape.' },
+  { label: 'Law 05 · Relativity', icon: 'relativity', formula: 'Δt′ = γ Δt', text: 'What you can see depends on where you stand. Each campus sees only its own data.' },
+  { label: 'Law 06 · Gravity', icon: 'gravity', formula: 'F = G m₁m₂ / r²', text: 'Keep the mass close. Amoeba analyses your code on your device, and a strict CSP keeps it there.' },
 ];
 
 export const stats: { value: number; prefix?: string; suffix: string; label: string; decimals?: number }[] = [
-  { value: 105, suffix: '', label: 'REST endpoints in WhisperNet' },
+  { value: 100, suffix: '+', label: 'REST endpoints in WhisperNet' },
   { value: 2, suffix: '', label: 'Backend internships' },
-  { value: 0.006, prefix: '$', suffix: '', label: 'LLM cost per course-day, at the low end', decimals: 3 },
+  { value: 7, prefix: '~', suffix: 's', label: 'To analyse 10,000 files in Amoeba' },
   { value: 15, suffix: 'm', label: 'Access-token lifetime' },
 ];
 
@@ -186,19 +185,23 @@ export const elements: [string, string, string][] = [
   ['Js', 'JavaScript', 'lang'],
   ['Ts', 'TypeScript', 'lang'],
   ['Nd', 'Node.js', 'runtime'],
-  ['Bn', 'Bun', 'runtime'],
   ['Ex', 'Express', 'runtime'],
   ['Fy', 'Fastify', 'runtime'],
   ['Re', 'React', 'ui'],
-  ['Rx', 'Redux Toolkit', 'ui'],
   ['Mg', 'MongoDB', 'data'],
   ['Mo', 'Mongoose', 'data'],
+  ['Sq', 'SQL', 'data'],
+  ['Rd', 'Redis', 'data'],
   ['So', 'Socket.io', 'infra'],
   ['Mq', 'MQTT', 'infra'],
   ['Mc', 'MCP', 'infra'],
   ['Jw', 'JWT', 'infra'],
   ['Zd', 'Zod', 'infra'],
   ['Gt', 'Git', 'infra'],
+  ['Dk', 'Docker', 'infra'],
+  ['Nr', 'Node-RED', 'infra'],
+  ['Vc', 'Vercel', 'infra'],
+  ['Rn', 'Render', 'infra'],
 ];
 
 // Scale-model planets: [name, radius in model units (≈ true relative size, Jupiter/Saturn compressed), distance from the Sun in AU]

@@ -1,7 +1,7 @@
 # rishit-portfolio
 
 Personal portfolio. One long scroll-driven page with a space / physics theme, dark and light themes, and a slide-up case study viewer.
-Copy comes from Rishit's resume (November 2026). The portrait is still a monogram until a photo is added.
+Copy comes from Rishit's resume (December 2026). The portrait is still a monogram until a photo is added.
 
 ## Run
 

@@ -132,7 +132,7 @@
               <circle r="96" />
               <circle r="3.5" cx="96" class="portrait__sat" />
             </svg>
-            <div class="ph ph--portrait monogram" data-label="Photo pending"><span>RT</span></div>
+            <img class="ph--portrait portrait__img" src="./portrait.jpg" alt="Portrait of Rishit Thakur" width="900" height="1200" decoding="async" />
             <span class="portrait__tag mono">Subject · R. Thakur — 28.61° N</span>
           </div>
           <div class="hello__copy">
@@ -160,22 +160,16 @@
         </div>
       </section>
 
-      <!-- MARQUEE -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__row" data-marquee="REST APIs|Real-time|MQTT|Auth and JWT|MCP servers|Web Workers"></div>
-        <div class="marquee__row marquee__row--rev" data-marquee="Redis|Aggregation pipelines|Rate limits|Moderation|Tree-sitter|IoT ingestion"></div>
-      </div>
-
       <!-- 03 · SYSTEMS (pinned) -->
       <section class="systems" id="systems" data-section="Systems">
         <div class="systems__pin">
           <div class="wrap systems__grid">
             <div class="systems__copy">
-              <p class="eyebrow">I build systems</p>
+              <p class="eyebrow">What I build</p>
               <ol class="systems__steps">
-                <li class="is-active"><span class="mono">01</span> Messages become services.</li>
-                <li><span class="mono">02</span> Services become systems.</li>
-                <li><span class="mono">03</span> Systems become something a team can keep building on.</li>
+                <li class="is-active"><span class="mono">01</span> Machine data arrives over MQTT.</li>
+                <li><span class="mono">02</span> Aggregation pipelines turn it into reports.</li>
+                <li><span class="mono">03</span> An MCP server lets LLM clients read and write it.</li>
               </ol>
             </div>
             <svg class="orrery" viewBox="-300 -300 600 600" aria-hidden="true">
@@ -189,26 +183,26 @@
               <circle class="orrery__ring" r="185" />
               <circle class="orrery__ring" r="260" />
               <g class="orrery__core"><circle r="44" fill="url(#core-fill)" /><text y="5">API</text></g>
-              <g class="orrery__orbit o1"><g class="orrery__body b-earth" transform="translate(110 0)"><circle r="14" /><text y="34">queue</text></g></g>
-              <g class="orrery__orbit o2"><g class="orrery__body b-mars" transform="translate(0 -185)"><circle r="18" /><text y="40">cache</text></g></g>
-              <g class="orrery__orbit o2b"><g class="orrery__body b-venus" transform="translate(0 185)"><circle r="12" /><text y="32">worker</text></g></g>
-              <g class="orrery__orbit o3"><g class="orrery__body b-neptune" transform="translate(-260 0)"><circle r="22" /><text y="46">database</text></g></g>
+              <g class="orrery__orbit o1"><g class="orrery__body b-earth" transform="translate(110 0)"><circle r="14" /><text y="34">mqtt</text></g></g>
+              <g class="orrery__orbit o2"><g class="orrery__body b-mars" transform="translate(0 -185)"><circle r="18" /><text y="40">redis</text></g></g>
+              <g class="orrery__orbit o2b"><g class="orrery__body b-venus" transform="translate(0 185)"><circle r="12" /><text y="32">mcp</text></g></g>
+              <g class="orrery__orbit o3"><g class="orrery__body b-neptune" transform="translate(-260 0)"><circle r="22" /><text y="46">mongodb</text></g></g>
             </svg>
           </div>
         </div>
       </section>
 
       <!-- 04 · LAWS -->
-      <section class="laws section" id="laws" data-section="Laws">
+      <section class="laws section" id="laws" data-section="Decisions">
         <div class="wrap">
-          <p class="eyebrow">Laws of motion, revised</p>
+          <p class="eyebrow">Decisions I'd make again</p>
           <div class="laws__list" data-laws></div>
           <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
             <path class="wave__a" d="M0 60 Q 75 0 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60 T 1350 60 T 1500 60" />
             <path class="wave__b" d="M0 60 Q 50 100 100 60 T 200 60 T 300 60 T 400 60 T 500 60 T 600 60 T 700 60 T 800 60 T 900 60 T 1000 60 T 1100 60 T 1200 60 T 1300 60 T 1400 60" />
             <text x="8" y="16" class="wave__label">ψ(x, t) = A sin(kx − ωt)</text>
           </svg>
-          <div class="stats" data-stats></div>
+          <!-- <div class="stats" data-stats></div> -->
         </div>
       </section>
 

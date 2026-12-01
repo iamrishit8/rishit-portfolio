@@ -164,12 +164,12 @@ export const experience = [
 export type LawIcon = 'inertia' | 'force' | 'reaction' | 'entropy' | 'relativity' | 'gravity';
 
 export const laws: { label: string; text: string; icon: LawIcon; formula: string }[] = [
-  { label: 'Law 01 · Inertia', icon: 'inertia', formula: 'Σ F = 0 ⇒ v = const', text: 'Fail safe, not open. If the moderation model is down, posts wait for review instead of sliding through.' },
-  { label: 'Law 02 · Force', icon: 'force', formula: 'F = m · a', text: 'Split the work and apply it in parallel. Web Workers analyse 10,000 files in about 7 seconds.' },
-  { label: 'Law 03 · Reaction', icon: 'reaction', formula: 'F₁₂ = −F₂₁', text: 'Every refresh token is rotated atomically. Use one, and its replacement is issued in the same move.' },
-  { label: 'Law 04 · Entropy', icon: 'entropy', formula: 'ΔS ≥ 0', text: 'Layers hold disorder back. 100+ endpoints, validated with Zod, each one the same shape.' },
-  { label: 'Law 05 · Relativity', icon: 'relativity', formula: 'Δt′ = γ Δt', text: 'What you can see depends on where you stand. Each campus sees only its own data.' },
-  { label: 'Law 06 · Gravity', icon: 'gravity', formula: 'F = G m₁m₂ / r²', text: 'Keep the mass close. Amoeba analyses your code on your device, and a strict CSP keeps it there.' },
+  { label: 'WhisperNet · Moderation', icon: 'inertia', formula: 'Gemini API · fail-safe', text: 'Fail safe, not open. If the Gemini moderation pipeline is down, content is held for review instead of going out.' },
+  { label: 'WhisperNet · Auth', icon: 'force', formula: 'JWT · bcrypt · HMAC', text: '15-minute access tokens, refresh tokens rotated atomically in httpOnly cookies, and email OTPs that are hashed and rate-limited.' },
+  { label: 'WhisperNet · Privacy', icon: 'relativity', formula: 'Separate identity store', text: 'Identities live in their own collection, so a pseudonym cannot be linked back to an email, even by an admin.' },
+  { label: 'WhisperNet · Real-time', icon: 'reaction', formula: 'Socket.io · Redis adapter', text: 'DMs and notifications keep working when the app scales across server instances, through a Redis adapter.' },
+  { label: 'Amoeba · Speed', icon: 'entropy', formula: 'Web Workers · Tree-sitter', text: 'Analysis runs in parallel on Web Workers: 10,000 files across 13 languages in about 7 seconds.' },
+  { label: 'Amoeba · Trust', icon: 'gravity', formula: 'Strict CSP · on-device', text: 'Code never leaves the browser, enforced by a strict Content-Security-Policy. Every inference links to its source line.' },
 ];
 
 export const stats: { value: number; prefix?: string; suffix: string; label: string; decimals?: number }[] = [

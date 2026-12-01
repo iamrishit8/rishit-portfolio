@@ -18,7 +18,6 @@ import { initLaws } from './sections/laws';
 import { initMissions } from './sections/missions';
 import { initTrajectory } from './sections/trajectory';
 import { initReveals } from './sections/reveals';
-import { initMarquee } from './sections/marquee';
 import { initScale } from './sections/scale';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -46,7 +45,6 @@ document.fonts.ready.then(() => {
   // Order matters: pinned sections must be created top to bottom so later
   // triggers account for the pin spacing added above them.
   initHero(mm);
-  initMarquee(mm);
   initSystems(mm);
   initLaws(mm);
   initScale(mm);

@@ -252,6 +252,15 @@
   border-radius: 999px 999px var(--radius) var(--radius);
 }
 
+.portrait__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border: 1px solid var(--line);
+}
+
 .portrait__tag {
   position: absolute;
   right: 0;

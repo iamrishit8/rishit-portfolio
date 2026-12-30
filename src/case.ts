@@ -37,13 +37,18 @@ root.innerHTML = `
       <div><dt>Status</dt><dd>${esc(p.status)}</dd></div>
     </dl>
   </section>
-  <div class="wrap"><div class="ph ph--art art-${index % 5} case__cover" data-label="${esc(p.title)}"><i class="art__planet"></i><i class="art__ring"></i><i class="art__moon"></i></div></div>
+  <div class="wrap">${
+    p.image
+      ? `<img class="case__cover case__cover--img" src="../${esc(p.image)}" alt="${esc(p.title)} screenshot" width="1440" height="900" decoding="async" />`
+      : `<div class="ph ph--art art-${index % 5} case__cover" data-label="${esc(p.title)}"><i class="art__planet"></i><i class="art__ring"></i><i class="art__moon"></i></div>`
+  }</div>
   <div class="wrap case__body">
     <section class="case__block">
       <p class="mono case__no">01</p>
       <div>
         <h2 class="case__h">Overview</h2>
         <p>${esc(p.summary)}</p>
+        ${p.note ? `<p class="case__note mono">${esc(p.note)}</p>` : ''}
       </div>
     </section>
     <section class="case__block">
@@ -53,6 +58,19 @@ root.innerHTML = `
         <ol class="case__list">${p.built.map((b) => `<li>${esc(b)}</li>`).join('')}</ol>
       </div>
     </section>
+    ${
+      p.screens && p.screens.length > 1
+        ? `<section class="case__block case__block--wide">
+      <p class="mono case__no">03</p>
+      <div>
+        <h2 class="case__h">Screens</h2>
+        <div class="case__gallery">${p.screens
+          .map((s) => `<figure><img src="../${esc(s.src)}" alt="${esc(s.caption)}" loading="lazy" decoding="async" /><figcaption class="mono">${esc(s.caption)}</figcaption></figure>`)
+          .join('')}</div>
+      </div>
+    </section>`
+        : ''
+    }
     <div class="case__numbers">
       ${p.metrics.map(([v, l]) => `<div><p class="case__big">${esc(v)}</p><p class="mono">${esc(l)}</p></div>`).join('')}
     </div>

@@ -923,6 +923,7 @@
 .element--runtime::before, .g-runtime::before { border: 1px solid currentColor; }
 .element--ui::before, .g-ui::before { background: currentColor; border-radius: 0 !important; }
 .element--data::before, .g-data::before { border: 1px solid currentColor; border-radius: 0 !important; transform: rotate(45deg); }
+.element--ai::before, .g-ai::before { background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0 !important; }
 .element--infra::before, .g-infra::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); border: 1px solid currentColor; }
 
 .elements__legend {
@@ -1518,4 +1519,20 @@
   .blackhole__disk {
     animation: none;
   }
+}
+
+/* Project cover screenshots on the mission cards */
+.mission__cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform 0.8s var(--ease-out);
+}
+
+.mission:hover .mission__cover {
+  transform: scale(0.98);
 }

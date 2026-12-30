@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rishit Thakur · Backend Engineer</title>
-    <meta name="description" content="Rishit Thakur, backend engineer. Node.js, TypeScript, MongoDB, MQTT. Built WhisperNet and Amoeba; backend intern at Dalnex." />
-    <meta property="og:title" content="Rishit Thakur · Backend Engineer" />
-    <meta property="og:description" content="Backend engineer building real-time, secure systems in Node.js and TypeScript." />
+    <title>Rishit Thakur · Software Engineer, Backend and AI</title>
+    <meta name="description" content="Rishit Thakur, software engineer. Node.js, TypeScript, Python, MongoDB, MQTT, MCP. Built WhisperNet, Amoeba, InvoiceIQ and Crewloop (on npm). Backend intern at Dalnex." />
+    <meta property="og:title" content="Rishit Thakur · Software Engineer, Backend and AI" />
+    <meta property="og:description" content="Software engineer building backend systems and AI agents that keep working when real traffic and bad inputs arrive." />
     <meta name="theme-color" content="#050505" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <script>
@@ -39,7 +39,7 @@
         </svg>
         <span>Rishit</span>
       </a>
-      <span class="nav__status mono"><i class="pulse" aria-hidden="true"></i>Open to roles</span>
+      <span class="nav__status mono"><i class="pulse" aria-hidden="true"></i>Open to full-time roles</span>
       <nav class="nav__links" aria-label="Primary">
         <a href="#missions" data-scroll-to>Work</a>
         <a href="#hello" data-scroll-to>About</a>
@@ -118,7 +118,7 @@
             </span>
           </div>
           <p class="hero__sub">
-            <em>Backend engineer.</em> I build systems that stay in orbit when the traffic arrives.
+            <em>Software engineer.</em> I build backend systems and AI agents that keep working when real traffic and bad inputs arrive.
           </p>
         </div>
         <div class="hero__cue mono">Scroll to launch <span class="hero__cue-line"></span></div>
@@ -148,12 +148,17 @@
             <p class="eyebrow">Transmission 01</p>
             <h2 class="display reveal">Hi, I'm Rishit. <em>Nice to meet you.</em></h2>
             <p class="lead reveal">
-              I'm a backend engineer and a 2026 B.Tech (IT) graduate from Amity University, Noida. Right now I'm a backend
-              intern at Dalnex, building MQTT data ingestion, APIs and an MCP server for FactOS, an industrial IoT platform.
+              I'm a software engineer and a 2026 B.Tech (IT) graduate from Amity University, Noida. I'm a backend intern at
+              Dalnex, where I build MQTT data ingestion, APIs, an MCP server, and Aira, an AI chatbot that lets shop floor
+              owners talk to their factory data.
             </p>
             <p class="lead reveal">
-              I like the parts of a system that have to be right: authentication, privacy, and what happens when
-              a dependency goes down.
+              Outside work I build and ship my own tools: an in-browser codebase explainer, an anonymous campus network, an
+              invoice extractor with measured accuracy, and an npm package that checks the work of AI coding agents.
+            </p>
+            <p class="lead reveal">
+              I like the parts of a system that have to be right: authentication, privacy, arithmetic, and what happens when
+              a model or dependency fails. Right now I'm working on agent workflows and token efficiency.
             </p>
             <div class="hello__links reveal" data-links></div>
           </div>
@@ -170,6 +175,7 @@
                 <li class="is-active"><span class="mono">01</span> Machine data arrives over MQTT.</li>
                 <li><span class="mono">02</span> Aggregation pipelines turn it into reports.</li>
                 <li><span class="mono">03</span> An MCP server lets LLM clients read and write it.</li>
+                <li><span class="mono">04</span> Aira, a chatbot on top of that server, lets shop floor owners ask their data questions in plain language.</li>
               </ol>
             </div>
             <svg class="orrery" viewBox="-300 -300 600 600" aria-hidden="true">
@@ -184,7 +190,7 @@
               <circle class="orrery__ring" r="260" />
               <g class="orrery__core"><circle r="44" fill="url(#core-fill)" /><text y="5">API</text></g>
               <g class="orrery__orbit o1"><g class="orrery__body b-earth" transform="translate(110 0)"><circle r="14" /><text y="34">mqtt</text></g></g>
-              <g class="orrery__orbit o2"><g class="orrery__body b-mars" transform="translate(0 -185)"><circle r="18" /><text y="40">redis</text></g></g>
+              <g class="orrery__orbit o2"><g class="orrery__body b-mars" transform="translate(0 -185)"><circle r="18" /><text y="40">aira</text></g></g>
               <g class="orrery__orbit o2b"><g class="orrery__body b-venus" transform="translate(0 185)"><circle r="12" /><text y="32">mcp</text></g></g>
               <g class="orrery__orbit o3"><g class="orrery__body b-neptune" transform="translate(-260 0)"><circle r="22" /><text y="46">mongodb</text></g></g>
             </svg>
@@ -202,7 +208,7 @@
             <path class="wave__b" d="M0 60 Q 50 100 100 60 T 200 60 T 300 60 T 400 60 T 500 60 T 600 60 T 700 60 T 800 60 T 900 60 T 1000 60 T 1100 60 T 1200 60 T 1300 60 T 1400 60" />
             <text x="8" y="16" class="wave__label">ψ(x, t) = A sin(kx − ωt)</text>
           </svg>
-          <!-- <div class="stats" data-stats></div> -->
+          <div class="stats" data-stats></div>
         </div>
       </section>
 
@@ -227,7 +233,7 @@
               <h2 class="display">Things I've <em>launched</em>.</h2>
             </div>
             <div class="missions__progress mono">
-              <span data-mission-count>01</span> / <span data-mission-total>05</span>
+              <span data-mission-count>01</span> / <span data-mission-total>06</span>
               <span class="missions__bar"><i></i></span>
             </div>
           </div>
@@ -284,7 +290,7 @@
           <h2 class="display reveal">Elements I <em>work with</em>.</h2>
           <ul class="elements__legend mono reveal">
             <li class="g-lang">Languages</li><li class="g-runtime">Runtimes</li><li class="g-ui">Interface</li>
-            <li class="g-data">Data</li><li class="g-infra">Protocols and tools</li>
+            <li class="g-data">Data</li><li class="g-ai">AI and agents</li><li class="g-infra">Protocols and tools</li>
           </ul>
           <div class="elements__grid" data-elements></div>
         </div>

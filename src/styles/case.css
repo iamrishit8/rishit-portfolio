@@ -166,3 +166,38 @@
 .case__cover {
   position: relative;
 }
+
+/* Real screenshots */
+.case__cover--img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.case__note {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.case__gallery figure {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.case__gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.case__gallery figcaption {
+  color: var(--muted);
+}

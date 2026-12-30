@@ -49,7 +49,11 @@ export function renderContent() {
     projects
       .map(
         (p, i) => `<a class="mission" href="./work/case.html?p=${p.slug}" data-case="Mission ${p.no} · ${esc(p.title)}">
-          <div class="ph ph--card ph--art art-${i % 5}" data-label="Cover 16:10"><i class="art__planet"></i><i class="art__ring"></i><i class="art__moon"></i></div>
+          ${
+            p.image
+              ? `<img class="mission__cover" src="./${esc(p.image)}" alt="${esc(p.title)} screenshot" width="1440" height="900" decoding="async" />`
+              : `<div class="ph ph--card ph--art art-${i % 5}" data-label="Cover 16:10"><i class="art__planet"></i><i class="art__ring"></i><i class="art__moon"></i></div>`
+          }
           <div class="mission__meta mono"><span>Mission ${p.no}</span><span>${esc(p.year)} · ${esc(p.status)}</span></div>
           <h3 class="mission__title">${esc(p.title)}</h3>
           <p class="mission__tagline">${esc(p.tagline)}</p>

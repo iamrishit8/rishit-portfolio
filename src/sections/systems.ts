@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 
 // Pinned "I build systems": orbit rings draw in, bodies take their places,
-// and the three statements step through as the section's progress crosses thirds.
+// and the statements step through as the section's progress crosses equal parts.
 export function initSystems(mm: gsap.MatchMedia) {
   const section = document.querySelector<HTMLElement>('.systems');
   if (!section) return;
@@ -24,7 +24,7 @@ export function initSystems(mm: gsap.MatchMedia) {
           end: '+=220%',
           pin: '.systems__pin',
           scrub: 0.8,
-          onUpdate: (self) => setStep(Math.min(2, Math.floor(self.progress * 3))),
+          onUpdate: (self) => setStep(Math.min(steps.length - 1, Math.floor(self.progress * steps.length))),
         },
       })
       .from('.orrery__core', { scale: 0, transformOrigin: '50% 50%', duration: 0.4, ease: 'back.out(2)' })

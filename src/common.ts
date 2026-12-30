@@ -8,6 +8,9 @@ export const esc = (s: string) =>
 export const external = (href: string, label: string, cls = '') =>
   `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
 
+export const logo = (file: string | undefined, root: string) =>
+  file ? `<img class="logo" src="${root}logos/${file}" alt="" width="40" height="40" />` : '';
+
 export function initTheme() {
   document.querySelector('.theme')!.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';

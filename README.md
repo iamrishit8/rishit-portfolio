@@ -15,5 +15,6 @@ npm run build    # typecheck, then build into dist/
 | `src/home.ts`, `src/case.ts` | Build the pages from that copy |
 | `src/style.css` | Both themes and all layout |
 | `public/shots/<slug>/` | Screenshots at 1440×900 WebP. The first one listed is the cover |
+| `public/logos/` | Project logos, copied from each project’s own repo |
 
 To add a project, add an object to `projects` and put its screenshots in `public/shots/<slug>/`.

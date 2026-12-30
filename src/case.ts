@@ -1,4 +1,4 @@
-import { esc, external, initTheme } from './common';
+import { esc, external, initTheme, logo } from './common';
 import { projects } from './content';
 
 // One template for every case study: work/case.html?p=<slug>.
@@ -24,7 +24,7 @@ const list = (items: string[]) => `<ul class="points">${items.map((i) => `<li>${
 
 root.innerHTML = `<article class="wrap">
   <header class="case__head">
-    <h1>${esc(p.title)}</h1>
+    <h1 class="title">${logo(p.logo, '../')}${esc(p.title)}</h1>
     <p class="hero__pitch">${esc(p.tagline)}</p>
     <p class="meta">${esc(p.role)}</p>
     <p class="stack">${p.stack.map(esc).join(', ')}</p>

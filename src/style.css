@@ -12,6 +12,8 @@
   --sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
   --head: 'Martian Mono Variable', ui-monospace, monospace;
   --gutter: clamp(20px, 5vw, 56px);
+  /* Every project image sits in a half column with this gap, so they are all the same size. */
+  --col-gap: clamp(24px, 4vw, 48px);
 }
 :root[data-theme='light'] {
   --bg: #f6f7f9;
@@ -74,7 +76,7 @@ ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 .split { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1.5rem 2rem; align-content: start; }
 
 .features { display: grid; gap: clamp(56px, 8vw, 104px); margin-top: 2.5rem; }
-.feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); align-items: center; }
 .feature:nth-child(even) .frame { order: 2; }
 .tagline { color: var(--soft); margin-top: 0.6rem; }
 .frame { display: block; padding: 0; width: 100%; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--raise); }
@@ -89,10 +91,14 @@ button.frame { cursor: zoom-in; }
 .timeline { list-style: none; display: grid; gap: 3rem; }
 .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: 0.4rem; color: var(--soft); max-width: 68ch; }
 
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); margin-top: 2.5rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); margin-top: 2.5rem; }
+.title { display: flex; align-items: center; gap: 0.7em; }
+.logo { width: 40px; height: 40px; flex: none; border-radius: 9px; border: 1px solid var(--line); }
+h1.title { gap: 0.35em; }
+h1 .logo { width: 1em; height: 1em; border-radius: 0.2em; }
 .pair h3 { margin-top: 1.25rem; }
-.pair .textlinks, .also .textlinks { margin-top: 0.75rem; }
-.also { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.pair .textlinks { margin-top: 0.75rem; }
+.also { margin-top: clamp(56px, 9vh, 96px); }
 
 .skills { display: grid; gap: 1rem; }
 .skills div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0.25rem 1rem; }
@@ -124,7 +130,7 @@ figcaption { color: var(--soft); font-size: 0.92rem; margin-top: 0.6rem; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding-block: 2rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.92rem; }
 
 @media (max-width: 860px) {
-  .hero, .feature, .split, .about { grid-template-columns: minmax(0, 1fr); }
+  .hero, .feature, .pair, .split, .about { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-top: 24px; }
   .saturn { order: -1; width: min(70%, 320px); }
   .feature:nth-child(even) .frame { order: 0; }
@@ -137,6 +143,6 @@ figcaption { color: var(--soft); font-size: 0.92rem; margin-top: 0.6rem; }
   .about img { width: 100%; }
   .nav nav { order: 3; width: 100%; justify-content: space-between; padding-top: 8px; }
   html { scroll-padding-top: 108px; }
-  .pair, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .gallery { grid-template-columns: minmax(0, 1fr); }
   .skills div { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,4 +1,4 @@
-import { esc, external, initTheme, scrollToHash } from './common';
+import { esc, external, initTheme, logo, scrollToHash } from './common';
 import { experience, projects, site, skills, type Project } from './content';
 
 const fill = (selector: string, html: string) =>
@@ -9,6 +9,9 @@ const caseHref = (p: Project) => `./work/case.html?p=${p.slug}`;
 const shot = (p: Project) => `<a class="frame" href="${caseHref(p)}" tabindex="-1" aria-hidden="true">
   <img src="./shots/${p.slug}/${p.shots[0].file}" alt="" width="1440" height="900" loading="lazy" />
 </a>`;
+
+const title = (p: Project) =>
+  `<h3 class="title">${logo(p.logo, './')}<a href="${caseHref(p)}">${esc(p.title)}</a></h3>`;
 
 const links = (p: Project) => `<p class="textlinks">
   <a href="${caseHref(p)}">Case study<span class="sr"> for ${esc(p.title)}</span></a>
@@ -26,7 +29,7 @@ fill(
       (p) => `<article class="feature">
         ${shot(p)}
         <div>
-          <h3><a href="${caseHref(p)}">${esc(p.title)}</a></h3>
+          ${title(p)}
           <p class="tagline">${esc(p.tagline)}</p>
           <ul class="points">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
           <p class="stack">${p.stack.slice(0, 6).map(esc).join(', ')}</p>
@@ -43,7 +46,7 @@ fill(
     .map(
       (p) => `<article>
         ${shot(p)}
-        <h3><a href="${caseHref(p)}">${esc(p.title)}</a></h3>
+        ${title(p)}
         <p class="tagline">${esc(p.tagline)}</p>
         ${links(p)}
       </article>`,
@@ -55,9 +58,10 @@ fill(
   '[data-more]',
   of('more')
     .map(
-      (p) => `<article class="also">
-        <h3><a href="${caseHref(p)}">${esc(p.title)}</a></h3>
-        <p class="tagline">Also built. ${esc(p.tagline)}</p>
+      (p) => `<article>
+        ${shot(p)}
+        ${title(p)}
+        <p class="tagline">${esc(p.tagline)}</p>
         ${links(p)}
       </article>`,
     )

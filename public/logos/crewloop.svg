@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="crewloop">
+  <rect width="48" height="48" rx="11" fill="#ffd200"/>
+  <path d="M37 24a13 13 0 1 1-4.2-9.6" fill="none" stroke="#0d0d0d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M34.5 7.5v8h-8" fill="none" stroke="#0d0d0d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0d0d0d"><circle cx="18.5" cy="27" r="2.8"/><circle cx="24" cy="20.5" r="3.2" fill="#c4101f"/><circle cx="29.500" cy="27" r="2.800"/></g>
+</svg>

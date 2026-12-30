@@ -15,6 +15,8 @@ export interface Project {
   group: 'work' | 'client' | 'more';
   title: string;
   tagline: string;
+  /** The project's own logo in public/logos/, if it has one. */
+  logo?: string;
   role: string;
   stack: string[];
   /** Short proof points shown on the homepage. */
@@ -84,6 +86,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'crewloop',
+    logo: 'crewloop.svg',
     group: 'work',
     title: 'CrewLoop',
     tagline: 'An npm package that makes AI coding agents prove their work before a task counts as done.',
@@ -122,6 +125,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'whispernet',
+    logo: 'whispernet.svg',
     group: 'work',
     title: 'WhisperNet',
     tagline: 'An anonymous social network where each college campus is sealed off from the others.',
@@ -160,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'amoeba',
+    logo: 'amoeba.svg',
     group: 'work',
     title: 'Amoeba',
     tagline: 'Drop in an unfamiliar codebase and explore how it works. The code never leaves your browser.',
@@ -199,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'frida',
+    logo: 'frida.webp',
     group: 'client',
     title: 'FRIDA Health',
     tagline: "Website for a New Delhi think tank working on health policy for women and girls.",
@@ -225,6 +231,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'amulya',
+    logo: 'amulya.webp',
     group: 'client',
     title: 'Amulya Builders',
     tagline: 'Website for a construction and interior design company in Gurgaon.',
@@ -251,6 +258,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'rdox',
+    logo: 'rdox.svg',
     group: 'more',
     title: 'RDox',
     tagline: 'Developer notes explained from first principles: 17 topics across 364 pages.',

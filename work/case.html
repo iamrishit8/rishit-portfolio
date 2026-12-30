@@ -3,29 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Case study · Rishit</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <script>
+      // Set the theme before first paint so there is no flash.
       (function () {
-        var q = new URLSearchParams(location.search), t;
-        try { t = q.get('theme') || localStorage.getItem('theme'); } catch (e) {}
+        var t;
+        try { t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('theme'); } catch (e) {}
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         document.documentElement.dataset.theme = t;
-        if (q.get('embed') === '1') document.documentElement.classList.add('is-embed');
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Martian+Mono:wdth,wght@75..112.5,300..800&family=Space+Mono:wght@400;700&display=swap"
-    />
+    <title>Case study, Rishit Thakur</title>
   </head>
   <body>
-    <header class="case-nav wrap">
-      <a href="../index.html#missions" class="mono">← All missions</a>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav__in">
+        <a class="nav__name" href="../index.html">Rishit Thakur</a>
+        <nav aria-label="Primary">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#clients">Clients</a>
+          <a href="../index.html#about">About</a>
+        </nav>
+        <button class="theme" type="button" aria-label="Switch between light and dark theme"></button>
+        <a class="btn btn--small" href="../resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
     </header>
-    <main class="case" data-case-root></main>
+    <main id="main" data-case></main>
+    <dialog class="lightbox" aria-label="Screenshot">
+      <img alt="" />
+      <p></p>
+      <form method="dialog"><button class="btn btn--small">Close</button></form>
+    </dialog>
+    <footer class="footer wrap"><span>© 2026 Rishit Thakur</span><span>Pune, India</span></footer>
     <script type="module" src="../src/case.ts"></script>
   </body>
 </html>

@@ -310,8 +310,21 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 /* A shorter skyline on phones, so more than the gate fits. */
 @media (max-width: 640px) { .skyline { height: 160px; } }
-@media (min-width: 861px) and (max-width: 999px) and (max-height: 640px) {
-  .stage .scene--contact .email { margin-block: 0.5rem; }
-  .stage .scene--contact .contact__art { width: 84px; }
-  .stage .scene--contact .actions { margin-top: 0.5rem; }
+/* A narrow stage: keep the launch text clear of the astronaut. */
+@media (max-width: 999px) { .stage .scene--launch .launch__pitch, .stage .scene--launch .launch__now { max-width: 34ch; } }
+@media (max-width: 999px) and (max-height: 620px) {
+  .stage .scene--launch { padding-block: 16px; }
+  .stage .scene h1 { font-size: 3.5rem; }
+  .stage .scene--launch .launch__pitch { font-size: 1rem; }
+  .stage .scene--launch .launch__now { font-size: 0.95rem; }
+  .stage .scene--launch .actions { margin-top: 0.9rem; }
+}
+/* Narrow and short, Contact has no room for the astronaut above the words, so it goes beside them. */
+@media (min-width: 861px) and (max-width: 999px) and (max-height: 720px) {
+  .stage .scene--contact { text-align: left; }
+  .stage .scene--contact .scene__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.3fr); gap: 1.5rem; align-items: center; }
+  .stage .scene--contact .lead, .stage .contact__text > p { margin-inline: 0; }
+  .stage .scene--contact .actions { justify-content: flex-start; margin-top: 0.75rem; }
+  .stage .scene--contact .email { margin: 0.75rem 0; }
+  .stage .scene--contact .contact__art { order: 2; width: 100%; margin: 0; }
 }

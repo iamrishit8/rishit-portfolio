@@ -82,3 +82,6 @@ Phones and `prefers-reduced-motion`: a normal vertical page with the same conten
 - URLs built in scripts are absolute (`root` in `home.ts`) because the panel changes the address. Keep that for new assets.
 - Scene min-heights subtract the sticky header: 65px, or 101px at 640px and below. Change them with the rounded stage.
 - The header has Work, About (`#hello`), Contact and Resume.
+- Deploy check (1 Jan 2027): Vercel reports success for pushes to `main`, but https://rishit-portfolio-psi.vercel.app
+  (the repo's homepage URL) still serves the 30 Dec build. Probably the Vercel project's production branch is not `main`.
+  This needs the Vercel dashboard. Until it is fixed, check with `vite preview`, not the live URL.

@@ -67,7 +67,7 @@ Phones and `prefers-reduced-motion`: a normal vertical page with the same conten
 - [x] Phase 0: `main` is the default and only branch; dependencies installed.
 - [x] Phase 1: black theme, nine scenes, content fixes, case-study slide-over.
 - [x] Phase 2: stage, grain, starfield, scroll transitions, sideways work scene, ruler, fallbacks.
-- [ ] Phase 3
+- [x] Phase 3: astronaut and visor zoom, satellite pipeline, Pune skyline and rocket, contact return.
 - [ ] Phase 4
 
 ## Notes for Phase 2 (from Phase 1)
@@ -101,3 +101,16 @@ Phones and `prefers-reduced-motion`: a normal vertical page with the same conten
 - Pune and contact are not pinned; they only fade. The rocket and astronaut must not be needed to read them.
 - Anything built inside `build()` is reverted and rebuilt on resize. Never fade with `autoAlpha` or `visibility`,
   which would take links out of the tab order.
+
+## Notes for Phase 4 (from Phase 3)
+- Art is inline SVG from TypeScript: `src/astronaut.ts` (used twice, `launch` and `contact`, ids prefixed),
+  `src/satellite.ts`, `src/pune.ts` (skyline and rocket). `src/eyes.ts` turns the eyes and head to the cursor
+  (not on touch, not with reduced motion). CSS animations (float, wave, blink, flame) sit inside
+  `prefers-reduced-motion: no-preference`.
+- `initScroll` runs after the art is in the page. The launch zoom needs `[data-visor]` and `[data-tint]`.
+- Social preview image: a screenshot of the launch scene at 1200x630 would work; there is no `og:image` yet.
+- Performance: the looping SVG animations also run off screen. Measure before changing them.
+- On very short stage windows (620px high and under) the satellite is hidden so the pipeline can still pin.
+  At 861x560 the sideways work scene does not pin and stays stacked.
+- Not yet checked: Safari, Firefox and a real phone. Checks so far were in Chrome.
+- Rishit has not reviewed the likeness yet; the face is in `face()` in `src/astronaut.ts`.

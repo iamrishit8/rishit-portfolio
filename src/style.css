@@ -162,11 +162,14 @@ figcaption { color: var(--soft); font-size: 0.92rem; margin-top: 0.6rem; }
 .frame-edge { display: none; }
 .stage { --inset: 10px; --head-h: 65px; --ruler-h: 48px; --avail: calc(100vh - 2 * var(--inset) - var(--head-h) - var(--ruler-h)); }
 @supports (height: 100svh) { .stage { --avail: calc(100svh - 2 * var(--inset) - var(--head-h) - var(--ruler-h)); } }
+.stage { scroll-padding-block: 96px calc(var(--inset) + var(--ruler-h) + 16px); }
 .stage body { padding: var(--inset) var(--inset) 0; }
 .stage .nav { top: var(--inset); }
 .stage .frame-edge { display: block; position: fixed; inset: var(--inset); z-index: 15; border: 1px solid #34343a; border-radius: 22px; box-shadow: 0 0 0 40px var(--bg); pointer-events: none; }
-.stage .footer { padding-bottom: calc(2rem + var(--inset) + var(--ruler-h)); }
-.stage .scene--launch, .stage .scene--hello, .stage .scene--systems, .stage .scene--beliefs, .stage .scene--pune, .stage .scene--contact { min-height: var(--avail); }
+.stage .footer { padding-block: 0.5rem calc(1rem + var(--inset) + var(--ruler-h)); }
+/* The last scene and the footer share the last screen. */
+.stage .scene--contact { min-height: calc(var(--avail) - 110px); }
+.stage .scene--launch, .stage .scene--hello, .stage .scene--systems, .stage .scene--beliefs, .stage .scene--pune { min-height: var(--avail); }
 .stage .scene + .scene { border-top: 0; }
 .stage .footer { border-top: 0; }
 /* Fit a full scene into short screens. */

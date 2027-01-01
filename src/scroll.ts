@@ -202,14 +202,32 @@ function build() {
   ScrollTrigger.refresh();
 }
 
+/*
+ * The scene being read and how far into it. Noted on every scroll, because by the time a resize can
+ * be handled the layout has already changed. Frozen while the page is being rearranged.
+ */
+let place: { el: HTMLElement; offset: number } | undefined;
+let moving = false;
+
+function note() {
+  if (moving || covered) return;
+  const here = [...scenes()].reverse().find((el) => sceneTop(el) <= scrollY + 4);
+  place = here && { el: here, offset: scrollY - sceneTop(here) };
+}
+
+function restore() {
+  lenis?.resize();
+  if (place) goTo(sceneTop(place.el) + place.offset, true);
+  moving = false;
+}
+
 /** Rebuilds after the window changes size, keeping the reader on the same scene. */
 function rebuild() {
-  if (!context || covered) return;
-  const here = [...scenes()].reverse().find((el) => el.getBoundingClientRect().top <= headerBottom() + 4);
-  const offset = here ? scrollY - sceneTop(here) : 0;
-  clear();
-  build();
-  if (here) goTo(sceneTop(here) + offset, true);
+  if (context) {
+    clear();
+    build();
+  }
+  restore();
 }
 
 const tick = (seconds: number) => lenis?.raf(seconds * 1000);
@@ -276,8 +294,10 @@ export function initScroll() {
   const wanted = () => stageQuery.matches && !calmQuery.matches;
   const apply = () => {
     if (wanted() === !!context) return;
+    moving = true;
     if (wanted()) start();
     else stop();
+    restore();
   };
   // The stage class is toggled by the same change event, and was registered first.
   stageQuery.addEventListener('change', apply);
@@ -288,8 +308,14 @@ export function initScroll() {
   let timer = 0;
   const resized = () => {
     clearTimeout(timer);
+    if (innerWidth !== width || innerHeight !== height) moving = true;
     timer = setTimeout(() => {
-      if (innerWidth === width && innerHeight === height) return;
+      // While a case study is open this waits for it to close.
+      if (covered) return;
+      if (innerWidth === width && innerHeight === height) {
+        moving = false;
+        return;
+      }
       width = innerWidth;
       height = innerHeight;
       rebuild();
@@ -307,7 +333,8 @@ export function initScroll() {
     resized();
   });
 
-  apply();
+  addEventListener('scroll', note, { passive: true });
+  if (wanted()) start();
   links();
   followFocus();
 

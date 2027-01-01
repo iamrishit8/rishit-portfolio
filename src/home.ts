@@ -12,6 +12,9 @@ import { experience, projects, scenes, site, skills, type Project } from './cont
 // Absolute, so links and images still resolve while a case study has changed the address bar.
 const root = new URL('./', location.href).href;
 
+// The same for the tab icon and the header's resume link, which index.html writes relative.
+document.querySelectorAll<HTMLLinkElement | HTMLAnchorElement>('link[rel="icon"], .nav a.btn').forEach((el) => (el.href = el.href));
+
 const fill = (scene: keyof typeof scenes, html: string) =>
   (document.querySelector<HTMLElement>(`[data-slot="${scene}"]`)!.innerHTML = html);
 

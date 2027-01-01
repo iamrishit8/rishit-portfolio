@@ -20,6 +20,20 @@ export function initCasePanel(root: string) {
   const body = dialog.querySelector<HTMLElement>('.panel__body')!;
 
   const openSlug = (): string | undefined => history.state?.case;
+  /** The link the panel was opened from, so focus can go back to it. */
+  let opener: HTMLElement | undefined;
+
+  // The browser may move focus to the #section, or scroll, as it steps back. Wait, then return focus.
+  const giveBack = () => {
+    const link = opener;
+    if (!link) return;
+    setTimeout(() => {
+      if (dialog.open) return;
+      link.focus({ preventScroll: true });
+      history.scrollRestoration = 'auto';
+      opener = undefined;
+    }, 60);
+  };
 
   const show = (p: Project) => {
     renderCase(body, p, root);
@@ -39,6 +53,11 @@ export function initCasePanel(root: string) {
     const p = findProject(link.dataset.caseLink);
     if (!p) return;
     e.preventDefault();
+    if (!dialog.open) {
+      opener = link;
+      // The page behind does not move while the panel is up, so stepping back must not scroll it.
+      history.scrollRestoration = 'manual';
+    }
     // Moving from one case study to the next replaces the entry, so Back still goes home.
     history[dialog.open ? 'replaceState' : 'pushState']({ case: p.slug }, '', link.href);
     show(p);
@@ -50,10 +69,15 @@ export function initCasePanel(root: string) {
     window.dispatchEvent(new Event('casepanel:close'));
     // Closed by the button or Escape: step back so the address matches the page again.
     if (openSlug()) history.back();
+    else giveBack();
   });
   window.addEventListener('popstate', () => {
     const p = findProject(openSlug());
-    if (p) show(p);
-    else if (dialog.open) dialog.close();
+    if (p) {
+      history.scrollRestoration = 'manual';
+      return show(p);
+    }
+    if (dialog.open) dialog.close();
+    giveBack();
   });
 }

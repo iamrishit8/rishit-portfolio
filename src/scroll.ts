@@ -312,7 +312,10 @@ function links() {
     e.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
   });
-  addEventListener('hashchange', () => goToHash(location.hash));
+  addEventListener('hashchange', (e) => {
+    // Closing a case study steps back from its own URL to the homepage. The reader is already in place.
+    if (new URL(e.oldURL).pathname === new URL(e.newURL).pathname) goToHash(location.hash);
+  });
 }
 
 /** Keyboard focus on something faded or off screen scrolls it into view. */

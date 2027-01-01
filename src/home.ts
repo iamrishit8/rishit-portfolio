@@ -144,7 +144,7 @@ fill(
   ${heading('contact', contact.title, 'huge')}
   <p class="lead">${esc(contact.body)}</p>
   <p class="email"><a href="mailto:${site.email}">${esc(site.email)}</a></p>
-  <p><button type="button" class="btn btn--quiet" data-copy>${esc(contact.copy)}</button></p>
+  <p><button type="button" class="btn btn--quiet" data-copy aria-live="polite">${esc(contact.copy)}</button></p>
   <div class="actions">${resume(contact.resume)}<span class="textlinks">${profiles}</span></div>
   </div>`,
 );

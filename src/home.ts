@@ -2,6 +2,7 @@ import { astronaut } from './astronaut';
 import { initCasePanel } from './casePanel';
 import { esc, external, logo } from './common';
 import { initEyes } from './eyes';
+import { rocket, skyline } from './pune';
 import { initRuler } from './ruler';
 import { satellite } from './satellite';
 import { initScroll, sceneTop } from './scroll';
@@ -84,6 +85,7 @@ fill(
   'pune',
   `${heading('pune', pune.title, 'huge')}
   <p class="lead">${esc(pune.body)}</p>
+  ${skyline}
   <p class="place">${esc(site.location)}</p>`,
 );
 
@@ -145,6 +147,8 @@ fill(
 );
 
 document.querySelector<HTMLElement>('[data-art="launch"]')!.innerHTML = astronaut('launch');
+
+document.getElementById('pune')!.insertAdjacentHTML('afterbegin', rocket);
 
 const copy = document.querySelector<HTMLButtonElement>('[data-copy]')!;
 copy.addEventListener('click', async () => {

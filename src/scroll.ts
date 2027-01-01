@@ -165,6 +165,21 @@ function fades(el: HTMLElement, index: number, last: number) {
   }
 }
 
+/** The rocket crosses the sky over Pune as the scene scrolls past. Nothing waits on it. */
+function flyby(el: HTMLElement) {
+  const ship = el.querySelector<HTMLElement>('.rocket')!;
+  gsap.fromTo(
+    ship,
+    { x: () => -(ship.offsetLeft + ship.offsetWidth), y: 70 },
+    {
+      x: () => el.clientWidth - ship.offsetLeft,
+      y: -10,
+      ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 60%', end: 'bottom 30%', scrub: true, invalidateOnRefresh: true },
+    },
+  );
+}
+
 /** Lines that light up one after another while the scene holds still. */
 function reveal(el: HTMLElement, selector: string, length: number) {
   const items = el.querySelectorAll(selector);
@@ -206,6 +221,7 @@ function build() {
       }
       if (el.id === 'systems') reveal(el, '[data-step]', 0.9);
       if (el.id === 'beliefs') reveal(el, '[data-line]', 0.9);
+      if (el.id === 'pune') flyby(el);
       if (el.id === 'work') undo = sideways(el);
       fades(el, i, all.length - 1);
     });

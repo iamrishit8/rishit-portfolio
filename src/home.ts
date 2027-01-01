@@ -1,3 +1,4 @@
+import { initCasePanel } from './casePanel';
 import { esc, external, logo, scrollToHash } from './common';
 import { experience, projects, scenes, site, skills, type Project } from './content';
 
@@ -147,4 +148,5 @@ copy.addEventListener('click', async () => {
   setTimeout(() => (copy.textContent = contact.copy), 2500);
 });
 
+initCasePanel(root);
 scrollToHash();

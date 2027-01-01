@@ -170,7 +170,17 @@ function reveal(el: HTMLElement, selector: string, length: number) {
   const items = el.querySelectorAll(selector);
   const tl = pin(el, length);
   if (!tl) return;
-  tl.fromTo(items, { opacity: 0.28 }, { opacity: 1, duration: 0.5, stagger: 0.5 }).to({}, { duration: 0.5 });
+  tl.fromTo(items, { opacity: 0.28 }, { opacity: 1, duration: 0.5, stagger: 0.5 }, 0).to({}, { duration: 0.5 });
+  // Any drawing in the scene assembles in step: part n arrives as line n lights.
+  el.querySelectorAll<SVGGElement>('[data-part]').forEach((part, i) => {
+    const [x, y, rotation] = part.dataset.from!.split(' ').map(Number);
+    tl.fromTo(
+      part,
+      { x, y, rotation, transformOrigin: '50% 50%', opacity: 0.16 },
+      { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.5, ease: 'power2.out' },
+      i * 0.5,
+    );
+  });
   const st = tl.scrollTrigger!;
   // A jump lands where every line is lit.
   stops.set(el.id, () => st.end - 1);

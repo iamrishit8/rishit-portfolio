@@ -3,6 +3,7 @@ import { initCasePanel } from './casePanel';
 import { esc, external, logo } from './common';
 import { initEyes } from './eyes';
 import { initRuler } from './ruler';
+import { satellite } from './satellite';
 import { initScroll, sceneTop } from './scroll';
 import { initStage } from './stage';
 import { experience, projects, scenes, site, skills, type Project } from './content';
@@ -65,6 +66,7 @@ fill(
   'systems',
   `${heading('systems', systems.title, 'big')}
   <p class="lead">${esc(systems.lead)}</p>
+  ${satellite}
   <ol class="pipe">${systems.steps
     .map((s) => `<li data-step><h3>${esc(s.name)}</h3><p>${esc(s.body)}</p></li>`)
     .join('')}</ol>`,

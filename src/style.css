@@ -83,6 +83,8 @@ h1 { font-size: clamp(3.5rem, min(11vw, 17vh), 9rem); }
 
 .scene--systems { text-align: center; }
 .scene--systems .lead { margin-inline: auto; }
+.satellite { display: block; width: min(100%, 520px); height: auto; margin: 2.5rem auto 0; overflow: visible; }
+.satellite + .pipe { margin-top: 2.5rem; }
 .pipe { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: clamp(48px, 9vh, 96px); }
 .pipe li { position: relative; padding: 2.25rem 0.75rem 0; border-top: 1px solid var(--soft); }
 .pipe li::before { content: ''; position: absolute; top: -7px; left: calc(50% - 6.5px); width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--text); background: var(--bg); }
@@ -189,7 +191,13 @@ figcaption { color: var(--soft); font-size: 0.92rem; margin-top: 0.6rem; }
 .stage .launch__now { margin-top: 0.4rem; }
 .stage .scene--launch .actions { margin-top: clamp(1rem, 3vh, 2rem); }
 .stage .huge { font-size: clamp(2.6rem, min(9vw, 16vh), 7rem); }
-.stage .pipe { margin-top: clamp(40px, 8vh, 96px); }
+.stage .scene--systems { padding-block: clamp(20px, 3.5vh, 72px); }
+.stage .scene--systems .big { font-size: clamp(2rem, min(1.2rem + 3.2vw, 7.5vh), 3.75rem); }
+.stage .scene--systems .lead { margin-top: clamp(0.5rem, 1.6vh, 1.25rem); max-width: 72ch; }
+.stage .satellite { height: clamp(76px, 17vh, 190px); width: 100%; margin-top: clamp(14px, 3vh, 40px); }
+.stage .satellite + .pipe { margin-top: clamp(16px, 3vh, 40px); }
+/* Very short windows keep the pinned pipeline and drop the drawing. */
+@media (max-height: 620px) { .stage .satellite { display: none; } }
 .stage .creed { font-size: clamp(1.4rem, min(3.4vw, 5.2vh), 3.5rem); margin-top: clamp(0.6rem, 2.4vh, 1.5rem); max-width: 30ch; }
 .stage .creed--first { font-size: clamp(1.9rem, min(5vw, 8.5vh), 5rem); max-width: 22ch; }
 .stage .porthole { width: min(100%, 420px, 62vh); }

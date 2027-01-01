@@ -180,6 +180,21 @@ function flyby(el: HTMLElement) {
   );
 }
 
+/** The astronaut drifts back in as Contact arrives, and is at rest by the end of the page. */
+function homecoming(el: HTMLElement) {
+  gsap.fromTo(
+    el.querySelector('[data-art="contact"] svg'),
+    { xPercent: 45, yPercent: -35, rotation: 28, transformOrigin: '50% 40%' },
+    {
+      xPercent: 0,
+      yPercent: 0,
+      rotation: 0,
+      ease: 'power1.out',
+      scrollTrigger: { trigger: el, start: 'top 90%', end: 'top 30%', scrub: true },
+    },
+  );
+}
+
 /** Lines that light up one after another while the scene holds still. */
 function reveal(el: HTMLElement, selector: string, length: number) {
   const items = el.querySelectorAll(selector);
@@ -222,6 +237,7 @@ function build() {
       if (el.id === 'systems') reveal(el, '[data-step]', 0.9);
       if (el.id === 'beliefs') reveal(el, '[data-line]', 0.9);
       if (el.id === 'pune') flyby(el);
+      if (el.id === 'contact') homecoming(el);
       if (el.id === 'work') undo = sideways(el);
       fades(el, i, all.length - 1);
     });

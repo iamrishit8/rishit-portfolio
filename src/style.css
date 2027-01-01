@@ -115,7 +115,18 @@ h1 { font-size: clamp(3.5rem, min(11vw, 17vh), 9rem); }
 .scene--contact { text-align: center; }
 .scene--contact .lead { margin-inline: auto; }
 .scene--contact .actions { justify-content: center; }
-.scene--contact .scene__in > p { margin-inline: auto; }
+.contact__text > p { margin-inline: auto; }
+.contact__art { width: min(52%, 210px); margin: 0 auto 1.5rem; rotate: -7deg; }
+/* Wide screens: the words on one side, the astronaut back beside them. */
+@media (min-width: 1000px) {
+  .scene--contact { text-align: left; }
+  .scene--contact .scene__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.46fr); gap: 2rem; align-items: center; }
+  .scene--contact .lead, .contact__text > p { margin-inline: 0; }
+  .scene--contact .actions { justify-content: flex-start; }
+  .scene--contact .huge { font-size: clamp(2.6rem, min(7vw, 14vh), 5.5rem); }
+  .scene--contact .email { margin-left: 0; font-size: clamp(1.05rem, 2.6vw, 2.2rem); }
+  .contact__art { order: 2; width: min(100%, 360px, 52vh); margin: 0 auto; }
+}
 .scene--contact .email { font: 550 clamp(1.05rem, 4.4vw, 2.6rem) var(--head); margin: 3rem auto 1.25rem; max-width: none; }
 
 .split { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1.5rem 2rem; align-content: start; }
@@ -210,6 +221,19 @@ figcaption { color: var(--soft); font-size: 0.92rem; margin-top: 0.6rem; }
 .stage .creed { font-size: clamp(1.4rem, min(3.4vw, 5.2vh), 3.5rem); margin-top: clamp(0.6rem, 2.4vh, 1.5rem); max-width: 30ch; }
 .stage .creed--first { font-size: clamp(1.9rem, min(5vw, 8.5vh), 5rem); max-width: 22ch; }
 .stage .porthole { width: min(100%, 420px, 62vh); }
+.stage .scene--contact .email { margin-block: clamp(1rem, 4vh, 3rem) clamp(0.6rem, 2vh, 1.25rem); }
+.stage .scene--contact .actions { margin-top: clamp(1rem, 3vh, 2rem); }
+/* Stacked or short, everything still fits on the last screen. */
+@media (max-width: 999px) {
+  .stage .scene--contact { padding-block: 16px; }
+  .stage .scene--contact .huge { font-size: clamp(2.4rem, min(7vw, 8vh), 4.5rem); }
+  .stage .contact__art { width: min(19vh, 190px); margin-bottom: 0; }
+}
+@media (max-height: 720px) {
+  .stage .scene--contact { padding-block: 16px; }
+  .stage .scene--contact .huge { font-size: clamp(2.2rem, min(6vw, 9.5vh), 4.5rem); }
+  .stage .scene--contact .lead { margin-top: 0.5rem; }
+}
 /* The scene is not pinned, so on short screens the skyline takes what is left. */
 .stage .scene--pune { padding-bottom: clamp(20px, 4vh, 64px); }
 .stage .skyline { height: clamp(140px, 32vh, 260px); margin-top: clamp(12px, 3vh, 48px); }
@@ -276,3 +300,8 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 /* A shorter skyline on phones, so more than the gate fits. */
 @media (max-width: 640px) { .skyline { height: 160px; } }
+@media (min-width: 861px) and (max-width: 999px) and (max-height: 640px) {
+  .stage .scene--contact .email { margin-block: 0.5rem; }
+  .stage .scene--contact .contact__art { width: 84px; }
+  .stage .scene--contact .actions { margin-top: 0.5rem; }
+}

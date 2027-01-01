@@ -4,15 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script>
-      // Set the theme before first paint so there is no flash.
-      (function () {
-        var t;
-        try { t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('theme'); } catch (e) {}
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        document.documentElement.dataset.theme = t;
-      })();
-    </script>
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
     <title>Rishit Thakur, software engineer (backend and AI)</title>
     <meta name="description" content="Software engineer in Pune. Backend systems and AI agents in TypeScript and Python. InvoiceIQ, CrewLoop, WhisperNet and Amoeba." />
     <meta property="og:title" content="Rishit Thakur, software engineer" />
@@ -29,7 +22,6 @@
           <a href="./#clients">Clients</a>
           <a href="./#about">About</a>
         </nav>
-        <button class="theme" type="button" aria-label="Switch between light and dark theme"></button>
         <a class="btn btn--small" href="./resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
     </header>

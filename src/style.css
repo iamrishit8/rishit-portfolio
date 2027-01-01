@@ -1,30 +1,19 @@
-/* Two themes, one accent (Saturn's sand). Sans for reading, Martian Mono for headings. */
+/* Black only. Type is white and grey; colour comes from planets, illustrations and screenshots.
+   Sans for reading, Martian Mono for headings. */
 :root {
-  --bg: #0d0f14;
-  --raise: #151922;
-  --text: #eceef2;
-  --soft: #b3b9c6;
-  --line: #2a303c;
-  --accent: #e2bd80;
-  --accent-ink: #191204;
-  --ring: #c9a676;
+  --bg: #000000;
+  --raise: #0c0c0d;
+  --text: #f2f2f3;
+  --soft: #a9a9ae;
+  --line: #262628;
+  --accent: #ffffff;
+  --accent-ink: #000000;
   color-scheme: dark;
   --sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
   --head: 'Martian Mono Variable', ui-monospace, monospace;
   --gutter: clamp(20px, 5vw, 56px);
   /* Every project image sits in a half column with this gap, so they are all the same size. */
   --col-gap: clamp(24px, 4vw, 48px);
-}
-:root[data-theme='light'] {
-  --bg: #f6f7f9;
-  --raise: #ffffff;
-  --text: #14171e;
-  --soft: #4a5160;
-  --line: #d8dce4;
-  --accent: #7a5310;
-  --accent-ink: #ffffff;
-  --ring: #a8824a;
-  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -33,7 +22,7 @@ html { scroll-padding-top: 84px; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.65 var(--sans); overflow-wrap: break-word; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
-a:hover { color: var(--accent); }
+a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--head); line-height: 1.2; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 1rem + 4.6vw, 4.25rem); font-weight: 650; font-stretch: 85%; letter-spacing: -0.02em; }
@@ -53,12 +42,10 @@ ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 .nav__name { font: 600 0.9rem var(--head); font-stretch: 85%; text-decoration: none; margin-right: auto; white-space: nowrap; }
 .nav nav { display: flex; gap: 1.25rem; font-size: 0.95rem; }
 .nav nav a { text-decoration: none; color: var(--soft); }
-.nav nav a:hover { color: var(--accent); }
-.theme { width: 36px; height: 36px; flex: none; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-items: center; }
-.theme::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--text); background: linear-gradient(90deg, var(--text) 50%, transparent 50%); }
+.nav nav a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 
 .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.2rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: 600 0.95rem var(--sans); text-decoration: none; cursor: pointer; }
-.btn:hover { color: var(--accent-ink); filter: brightness(1.08); }
+.btn:hover { color: var(--accent-ink); filter: brightness(0.85); }
 .btn--small { min-height: 36px; padding: 0 0.9rem; font-size: 0.9rem; }
 .btn--quiet { background: transparent; color: var(--text); border-color: var(--line); }
 .btn--quiet:hover { color: var(--text); border-color: var(--accent); }
@@ -70,7 +57,7 @@ ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 .hero__pitch { font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem); line-height: 1.5; margin-top: 1.5rem; max-width: 32ch; }
 .hero__now { color: var(--soft); margin-top: 1rem; }
 .saturn { width: 100%; height: auto; }
-.saturn__ring { fill: none; stroke: var(--ring); opacity: 0.75; }
+.saturn__ring { fill: none; stroke: #c9a676; opacity: 0.75; }
 
 .section { padding-block: clamp(56px, 9vh, 96px); border-top: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1.5rem 2rem; align-content: start; }

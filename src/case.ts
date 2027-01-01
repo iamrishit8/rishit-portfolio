@@ -1,4 +1,4 @@
-import { esc, external, initTheme, logo } from './common';
+import { esc, external, logo } from './common';
 import { projects } from './content';
 
 // One template for every case study: work/case.html?p=<slug>.
@@ -54,4 +54,3 @@ dialog.addEventListener('click', (e) => {
   if (e.target === dialog) dialog.close();
 });
 
-initTheme();

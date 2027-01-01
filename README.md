@@ -13,7 +13,7 @@ npm run build    # typecheck, then build into dist/
 |---|---|
 | `src/content.ts` | All copy: projects, experience, skills, links |
 | `src/home.ts`, `src/case.ts` | Build the pages from that copy |
-| `src/style.css` | Both themes and all layout |
+| `src/style.css` | The black theme and all layout |
 | `public/shots/<slug>/` | Screenshots at 1440×900 WebP. The first one listed is the cover |
 | `public/logos/` | Project logos, copied from each project’s own repo |
 

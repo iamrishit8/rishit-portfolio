@@ -1,4 +1,4 @@
-import { esc, external, initTheme, logo, scrollToHash } from './common';
+import { esc, external, logo, scrollToHash } from './common';
 import { experience, projects, site, skills, type Project } from './content';
 
 const fill = (selector: string, html: string) =>
@@ -98,5 +98,4 @@ copy.addEventListener('click', async () => {
   setTimeout(() => (copy.textContent = 'Copy email'), 2500);
 });
 
-initTheme();
 scrollToHash();

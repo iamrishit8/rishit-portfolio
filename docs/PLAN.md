@@ -65,7 +65,20 @@ Phones and `prefers-reduced-motion`: a normal vertical page with the same conten
 
 ## Progress
 - [x] Phase 0: `main` is the default and only branch; dependencies installed.
-- [ ] Phase 1
+- [x] Phase 1: black theme, nine scenes, content fixes, case-study slide-over.
 - [ ] Phase 2
 - [ ] Phase 3
 - [ ] Phase 4
+
+## Notes for Phase 2 (from Phase 1)
+- `index.html` has one `section.scene#<id>` per scene: `launch, hello, systems, beliefs, pune, work, clients, log, contact`.
+  `src/home.ts` fills `[data-slot="<id>"]` inside each from `src/content.ts`, so set up ScrollTrigger after that runs,
+  and refresh it after fonts and images load (`scrollToHash()` also needs to respect pinning).
+- Hooks: `[data-track]` (the four work panels, `article.feature`), `.pipe li[data-step]`, `.creed[data-line]`,
+  `.porthole`, `[data-art="launch"]` (holds the temporary Saturn; the astronaut replaces it in Phase 3).
+- Case studies: `src/casePanel.ts` is a modal `<dialog class="panel">` with `data-lenis-prevent`. Stop Lenis on the
+  `casepanel:open` window event and restart it on `casepanel:close`. It uses `history` state, so any ruler or scene
+  navigation should use `replaceState` or plain hash links, and not overwrite the state while the panel is open.
+- URLs built in scripts are absolute (`root` in `home.ts`) because the panel changes the address. Keep that for new assets.
+- Scene min-heights subtract the sticky header: 65px, or 101px at 640px and below. Change them with the rounded stage.
+- The header has Work, About (`#hello`), Contact and Resume.

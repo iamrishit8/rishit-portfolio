@@ -28,34 +28,7 @@
       <!-- One section per scene. The ids are stable: links, the ruler and scroll effects depend on them. -->
       <section class="scene scene--launch" id="launch" data-scene aria-labelledby="launch-h">
         <div class="wrap scene__in" data-slot="launch"></div>
-        <div class="launch__art" data-art="launch">
-          <svg class="saturn" viewBox="0 0 600 440" aria-hidden="true">
-            <defs>
-              <radialGradient id="body" cx="34%" cy="28%" r="78%">
-                <stop offset="0" stop-color="#f6e4bd" /><stop offset="0.55" stop-color="#cda56a" /><stop offset="1" stop-color="#5d4424" />
-              </radialGradient>
-              <clipPath id="disc"><circle cx="300" cy="220" r="150" /></clipPath>
-              <mask id="behind">
-                <rect width="600" height="440" fill="#fff" />
-                <circle cx="300" cy="220" r="150" fill="#000" />
-              </mask>
-            </defs>
-            <g transform="rotate(-18 300 220)">
-              <g mask="url(#behind)" class="saturn__ring">
-                <ellipse cx="300" cy="220" rx="272" ry="70" stroke-width="22" />
-                <ellipse cx="300" cy="220" rx="234" ry="57" stroke-width="10" />
-              </g>
-              <circle cx="300" cy="220" r="150" fill="url(#body)" />
-              <g clip-path="url(#disc)" fill="#6d4f2a" opacity="0.22">
-                <ellipse cx="300" cy="166" rx="170" ry="11" /><ellipse cx="300" cy="240" rx="170" ry="7" /><ellipse cx="300" cy="300" rx="150" ry="9" />
-              </g>
-              <g class="saturn__ring">
-                <path d="M28 220 A272 70 0 0 0 572 220" stroke-width="22" />
-                <path d="M66 220 A234 57 0 0 0 534 220" stroke-width="10" />
-              </g>
-            </g>
-          </svg>
-        </div>
+        <div class="launch__art" data-art="launch"></div>
       </section>
       <section class="scene scene--hello" id="hello" data-scene aria-labelledby="hello-h">
         <div class="wrap scene__in" data-slot="hello"></div>

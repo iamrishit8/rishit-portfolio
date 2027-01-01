@@ -63,10 +63,10 @@ function pin(el: HTMLElement, length: number) {
   return tl;
 }
 
-/** Scene 1: fly into the visor. Until the astronaut exists, into the middle of the art. */
+/** Scene 1: fly into the visor, which closes to dark glass over the face on the way in. */
 function launch(el: HTMLElement) {
   const art = el.querySelector<HTMLElement>('[data-art="launch"]')!;
-  const focus = art.querySelector<Element>('[data-visor]') ?? art;
+  const focus = art.querySelector<Element>('[data-visor]')!;
   const next = el.nextElementSibling as HTMLElement;
   const tl = pin(el, 1.4);
   if (!tl) return;
@@ -82,6 +82,7 @@ function launch(el: HTMLElement) {
     .to(art, { x: s.left + s.width / 2 - dx, y: s.top + s.height / 2 - dy, duration: 0.5, ease: 'power1.inOut' }, 0)
     .to(art, { scale: 9, duration: 0.75, ease: 'power2.in' }, 0)
     .to(art, { opacity: 0, duration: 0.3 }, 0.45)
+    .to(art.querySelector('[data-tint]'), { opacity: 1, duration: 0.3 }, 0.2)
     .set({}, {}, 1);
 
   // The next scene rises while the zoom finishes, so no empty screen is left behind it.

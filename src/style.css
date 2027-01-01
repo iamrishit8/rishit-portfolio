@@ -67,8 +67,15 @@ h1 { font-size: clamp(3.5rem, min(11vw, 17vh), 9rem); }
 .launch__pitch { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem); line-height: 1.5; margin-top: 1.5rem; max-width: 32ch; }
 .launch__now { color: var(--soft); margin-top: 0.75rem; }
 .launch__art { position: absolute; right: max(var(--gutter), calc((100% - 1180px) / 2)); top: 8%; width: min(44%, 560px); }
-.saturn { width: 100%; height: auto; }
-.saturn__ring { fill: none; stroke: #c9a676; opacity: 0.75; }
+.astro { display: block; width: 100%; height: auto; overflow: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .astro__float { animation: float 7s ease-in-out infinite; }
+  .astro__wave { transform-origin: 458px 440px; animation: wave 4.2s ease-in-out infinite; }
+  .astro__eye { animation: blink 5s linear infinite; }
+  @keyframes float { 50% { transform: translateY(-12px); } }
+  @keyframes wave { 0%, 55%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(13deg); } 20%, 40% { transform: rotate(-9deg); } }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(0.08); } }
+}
 
 .scene--hello .scene__in { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 96px); align-items: center; }
 .porthole { width: min(100%, 420px); aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; border-radius: 50%; border: 10px solid var(--line); justify-self: center; }
@@ -175,6 +182,8 @@ figcaption { color: var(--soft); font-size: 0.92rem; margin-top: 0.6rem; }
 /* Fit a full scene into short screens. */
 .stage .scene { padding-block: clamp(36px, 8vh, 128px); }
 .stage .scene--launch { padding-block: 32px clamp(28px, 7vh, 88px); }
+.stage .launch__art { top: 3%; bottom: 3%; display: grid; grid-template-rows: minmax(0, 1fr); }
+.stage .launch__art .astro { height: 100%; }
 .stage h1 { font-size: clamp(3rem, min(11vw, 14.5vh), 9rem); }
 .stage .launch__pitch { margin-top: clamp(0.8rem, 2.5vh, 1.5rem); max-width: 38ch; font-size: clamp(1.05rem, min(1rem + 0.8vw, 3vh), 1.5rem); }
 .stage .launch__now { margin-top: 0.4rem; }
@@ -228,7 +237,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .feature, .pair, .split, .scene--hello .scene__in { grid-template-columns: minmax(0, 1fr); }
   .feature:nth-child(even) .frame { order: 0; }
   .porthole { width: min(70%, 300px); }
-  .launch__art { position: static; order: -1; width: min(86%, 380px); margin-inline: auto; }
+  .launch__art { position: static; order: -1; width: min(68%, 300px); margin-inline: auto; }
   .scene--launch { align-content: center; }
   .pipe { grid-template-columns: minmax(0, 1fr); text-align: left; }
   .pipe li, .pipe li:first-child, .pipe li:last-child { padding: 0 0 2rem 2rem; border-top: 0; border-image: none; border-left: 1px solid var(--soft); }

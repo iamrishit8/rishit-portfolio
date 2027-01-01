@@ -1,5 +1,7 @@
+import { astronaut } from './astronaut';
 import { initCasePanel } from './casePanel';
 import { esc, external, logo } from './common';
+import { initEyes } from './eyes';
 import { initRuler } from './ruler';
 import { initScroll, sceneTop } from './scroll';
 import { initStage } from './stage';
@@ -140,6 +142,8 @@ fill(
   <div class="actions">${resume(contact.resume)}<span class="textlinks">${profiles}</span></div>`,
 );
 
+document.querySelector<HTMLElement>('[data-art="launch"]')!.innerHTML = astronaut('launch');
+
 const copy = document.querySelector<HTMLButtonElement>('[data-copy]')!;
 copy.addEventListener('click', async () => {
   try {
@@ -155,3 +159,4 @@ initStage();
 initCasePanel(root);
 initRuler(sceneTop);
 initScroll();
+initEyes();

@@ -68,7 +68,8 @@ Phones and `prefers-reduced-motion`: a normal vertical page with the same conten
 - [x] Phase 1: black theme, nine scenes, content fixes, case-study slide-over.
 - [x] Phase 2: stage, grain, starfield, scroll transitions, sideways work scene, ruler, fallbacks.
 - [x] Phase 3: astronaut and visor zoom, satellite pipeline, Pune skyline and rocket, contact return.
-- [ ] Phase 4
+- [x] Phase 4: screenshots retaken where the live sites had changed, keyboard and focus, link check, off-screen
+  animations paused, social preview image and tags, README, layout fixes. All phases are done.
 
 ## Notes for Phase 2 (from Phase 1)
 - `index.html` has one `section.scene#<id>` per scene: `launch, hello, systems, beliefs, pune, work, clients, log, contact`.
@@ -82,9 +83,8 @@ Phones and `prefers-reduced-motion`: a normal vertical page with the same conten
 - URLs built in scripts are absolute (`root` in `home.ts`) because the panel changes the address. Keep that for new assets.
 - Scene min-heights subtract the sticky header: 65px, or 101px at 640px and below. Change them with the rounded stage.
 - The header has Work, About (`#hello`), Contact and Resume.
-- Deploy check (1 Jan 2027): Vercel reports success for pushes to `main`, but https://rishit-portfolio-psi.vercel.app
-  (the repo's homepage URL) still serves the 30 Dec build. Probably the Vercel project's production branch is not `main`.
-  This needs the Vercel dashboard. Until it is fixed, check with `vite preview`, not the live URL.
+- Deploys: Vercel's production branch is `main`, confirmed working on 1 Jan 2027. A push to `main` updates
+  https://rishit-portfolio-psi.vercel.app.
 
 ## Notes for Phase 3 (from Phase 2)
 - `src/stage.ts` (frame, grain, stars), `src/scroll.ts` (GSAP and Lenis), `src/ruler.ts`. `html.stage` is set at
@@ -114,3 +114,14 @@ Phones and `prefers-reduced-motion`: a normal vertical page with the same conten
   At 861x560 the sideways work scene does not pin and stays stacked.
 - Not yet checked: Safari, Firefox and a real phone. Checks so far were in Chrome.
 - Rishit has not reviewed the likeness yet; the face is in `face()` in `src/astronaut.ts`.
+
+## Notes after Phase 4
+- Retaken from the live sites: InvoiceIQ (all three, its design changed), RDox (both), CrewLoop `top`, Amoeba `home`.
+  Kept: WhisperNet (all but the sign-in page need a login), FRIDA, Amulya, and the shots that had not changed.
+- Checked in Chrome, and in Playwright's WebKit and Firefox builds (which predate the current Playwright, so use a
+  matching `playwright-core`). Not checked: Safari itself or a real phone.
+- Link check: all live. LinkedIn (999) and npmjs.com (403) refuse scripts. The two "GitHub (private)" links give
+  GitHub's 404 to visitors who are not signed in with access.
+- Looping drawings pause off screen (`restOffscreen()` in `src/stage.ts`). Add any new looping one to its selector.
+- Closing a case study relies on `history.scrollRestoration` and returns focus to the link (`src/casePanel.ts`).
+- Rishit has still to review the astronaut's likeness (`face()` in `src/astronaut.ts`).

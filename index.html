@@ -15,28 +15,21 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="nav">
       <div class="wrap nav__in">
-        <a class="nav__name" href="./">Rishit Thakur</a>
+        <a class="nav__name" href="#launch">Rishit Thakur</a>
         <nav aria-label="Primary">
-          <a href="./#work">Work</a>
-          <a href="./#experience">Experience</a>
-          <a href="./#clients">Clients</a>
-          <a href="./#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#hello">About</a>
+          <a href="#contact">Contact</a>
         </nav>
         <a class="btn btn--small" href="./resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
     </header>
     <main id="main">
-      <section class="hero wrap">
-        <div class="hero__copy">
-          <h1>Rishit Thakur</h1>
-          <p class="hero__pitch">Software engineer. I build backend systems and AI agents, and test what happens when they fail.</p>
-          <p class="hero__now">Backend developer intern at Dalnex in Pune. Open to full-time roles.</p>
-          <div class="actions">
-            <a class="btn" href="./resume.pdf" target="_blank" rel="noopener">Read my resume</a>
-            <span class="textlinks" data-links></span>
-          </div>
-        </div>
-        <svg class="saturn" viewBox="0 0 600 440" aria-hidden="true">
+      <!-- One section per scene. The ids are stable: links, the ruler and scroll effects depend on them. -->
+      <section class="scene scene--launch" id="launch" data-scene aria-labelledby="launch-h">
+        <div class="wrap scene__in" data-slot="launch"></div>
+        <div class="launch__art" data-art="launch">
+          <svg class="saturn" viewBox="0 0 600 440" aria-hidden="true">
             <defs>
               <radialGradient id="body" cx="34%" cy="28%" r="78%">
                 <stop offset="0" stop-color="#f6e4bd" /><stop offset="0.55" stop-color="#cda56a" /><stop offset="1" stop-color="#5d4424" />
@@ -62,40 +55,31 @@
               </g>
             </g>
           </svg>
-      </section>
-
-      <section class="section wrap" id="work" aria-labelledby="work-h">
-        <h2 id="work-h">Selected work</h2>
-        <div class="features" data-work></div>
-      </section>
-
-      <section class="section wrap split" id="experience" aria-labelledby="exp-h">
-        <h2 id="exp-h">Experience</h2>
-        <ol class="timeline" data-experience></ol>
-      </section>
-
-      <section class="section wrap" id="clients" aria-labelledby="clients-h">
-        <h2 id="clients-h">Client work</h2>
-        <div class="pair" data-clients></div>
-        <h2 class="also">Also built</h2>
-        <div class="pair" data-more></div>
-      </section>
-
-      <section class="section wrap split" aria-labelledby="skills-h">
-        <h2 id="skills-h">Skills</h2>
-        <dl class="skills" data-skills></dl>
-      </section>
-
-      <section class="section wrap about" id="about" aria-labelledby="about-h">
-        <img src="./portrait.jpg" alt="Rishit Thakur" width="900" height="1200" loading="lazy" />
-        <div>
-          <h2 id="about-h">About me</h2>
-          <p>I graduated in IT from Amity University, Noida in 2026 and moved to Pune to work on factory software at Dalnex. Outside work I build my own tools and take on client websites.</p>
-          <p>I like the parts of a system that have to be right: authentication, privacy, arithmetic, and what happens when a model or a dependency fails.</p>
-          <h3>Get in touch</h3>
-          <p class="email"><a data-email></a> <button type="button" class="btn btn--quiet btn--small" data-copy>Copy email</button></p>
-          <p class="textlinks" data-links></p>
         </div>
+      </section>
+      <section class="scene scene--hello" id="hello" data-scene aria-labelledby="hello-h">
+        <div class="wrap scene__in" data-slot="hello"></div>
+      </section>
+      <section class="scene scene--systems" id="systems" data-scene aria-labelledby="systems-h">
+        <div class="wrap scene__in" data-slot="systems"></div>
+      </section>
+      <section class="scene scene--beliefs" id="beliefs" data-scene aria-labelledby="beliefs-h">
+        <div class="wrap scene__in" data-slot="beliefs"></div>
+      </section>
+      <section class="scene scene--pune" id="pune" data-scene aria-labelledby="pune-h">
+        <div class="wrap scene__in" data-slot="pune"></div>
+      </section>
+      <section class="scene scene--work" id="work" data-scene aria-labelledby="work-h">
+        <div class="wrap scene__in" data-slot="work"></div>
+      </section>
+      <section class="scene scene--clients" id="clients" data-scene aria-labelledby="clients-h">
+        <div class="wrap scene__in" data-slot="clients"></div>
+      </section>
+      <section class="scene scene--log" id="log" data-scene aria-labelledby="log-h">
+        <div class="wrap scene__in" data-slot="log"></div>
+      </section>
+      <section class="scene scene--contact" id="contact" data-scene aria-labelledby="contact-h">
+        <div class="wrap scene__in" data-slot="contact"></div>
       </section>
     </main>
     <footer class="footer wrap"><span>© 2026 Rishit Thakur</span><span>Pune, India</span></footer>

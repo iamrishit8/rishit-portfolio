@@ -329,3 +329,50 @@ export const skills: [string, string][] = [
   ['DevOps and testing', 'Git, Docker, Docker Compose, GitHub Actions, Vercel, Render, pytest, Jest, Vitest, Playwright'],
   ['Fundamentals', 'Operating systems, DBMS, computer networks, OOP'],
 ];
+
+/** Copy for the homepage scenes, in page order. Each key matches a section id in index.html. */
+export const scenes = {
+  launch: {
+    pitch: 'Software engineer. I build backend systems and AI agents, and test what happens when they fail.',
+    now: 'Backend developer intern at Dalnex in Pune. Open to full-time roles.',
+    resume: 'Read my resume',
+  },
+  hello: {
+    title: 'Hello, I’m Rishit',
+    paragraphs: [
+      'I graduated in IT in 2026 and write software for a living. Outside work I build my own tools and take on client websites.',
+      'I like the parts of a system that have to be right: authentication, privacy, arithmetic, and what happens when a model or a dependency fails.',
+    ],
+  },
+  systems: {
+    title: 'I build systems',
+    lead: 'At Dalnex, the path from a machine on the shop floor to a question in plain language.',
+    steps: [
+      { name: 'Machine data', body: 'Live readings from machines on the shop floor.' },
+      { name: 'MQTT', body: 'Takes the readings in as they arrive.' },
+      { name: 'MongoDB', body: 'Stores them. Aggregation pipelines build the production reports.' },
+      { name: 'MCP server', body: 'Offers 40+ FactOS operations as LLM tools. OAuth limits each call to the signed-in user’s own resources.' },
+      { name: 'Aira', body: 'A chatbot on that server. Shop-floor owners query and manage production data in plain language.' },
+    ],
+  },
+  beliefs: {
+    title: 'What I believe',
+    first: { before: 'I don’t trust ', struck: 'done', after: 'I trust checks.' },
+    lines: ['Code decides, not the model.', 'A sum that adds up is not proof.', 'If it costs more, say so.'],
+  },
+  pune: {
+    title: 'Based in Pune',
+    body: 'I moved here after graduating from Amity University, Noida in 2026, to work on factory software at Dalnex.',
+  },
+  work: { title: 'Selected work' },
+  clients: { title: 'Client work', more: 'Also built' },
+  log: { title: 'Flight log', experience: 'Experience and education', skills: 'Skills' },
+  contact: {
+    title: 'Get in touch',
+    body: 'Open to full-time roles. Email is the quickest way to reach me.',
+    copy: 'Copy email',
+    copied: 'Copied',
+    copyFailed: 'Select the address to copy',
+    resume: 'Resume',
+  },
+};

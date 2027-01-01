@@ -110,6 +110,7 @@ h1 { font-size: clamp(3.5rem, min(11vw, 17vh), 9rem); }
   .rocket__flame { transform-origin: 82px 30px; animation: flame 0.35s ease-in-out infinite alternate; }
   @keyframes flame { to { transform: scaleX(0.7); } }
 }
+.is-offscreen, .is-offscreen * { animation-play-state: paused !important; }
 .place { margin: 0 auto; padding-top: 1rem; border-top: 1px solid var(--soft); max-width: none; font: 500 0.9rem var(--head); }
 
 .scene--contact { text-align: center; }

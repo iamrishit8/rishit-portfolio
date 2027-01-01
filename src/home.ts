@@ -6,7 +6,7 @@ import { rocket, skyline } from './pune';
 import { initRuler } from './ruler';
 import { satellite } from './satellite';
 import { initScroll, sceneTop } from './scroll';
-import { initStage } from './stage';
+import { initStage, restOffscreen } from './stage';
 import { experience, projects, scenes, site, skills, type Project } from './content';
 
 // Absolute, so links and images still resolve while a case study has changed the address bar.
@@ -169,3 +169,4 @@ initCasePanel(root);
 initRuler(sceneTop);
 initScroll();
 initEyes();
+restOffscreen('[data-astronaut], .rocket');

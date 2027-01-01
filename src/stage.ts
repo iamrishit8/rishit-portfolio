@@ -67,3 +67,11 @@ function starfield(canvas: HTMLCanvasElement) {
   addEventListener('resize', size);
   addEventListener('scroll', queue, { passive: true });
 }
+
+/** The looping drawings rest while they are off screen, so they cost nothing there. */
+export function restOffscreen(selector: string) {
+  const watch = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.classList.toggle('is-offscreen', !e.isIntersecting);
+  });
+  document.querySelectorAll(selector).forEach((el) => watch.observe(el));
+}

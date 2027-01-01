@@ -1,0 +1,71 @@
+# Portfolio rebuild: plan and progress
+
+Read this whole file before working. Update **Progress** at the end of your phase so the next session can resume.
+
+## Goal
+A space-themed, scroll-driven portfolio, structured like https://nesilnoble.com/ (full-screen scenes in a rounded frame,
+film grain, huge type, a character you zoom into, a position ruler) with **original** art and copy. Copy nothing from it.
+
+## Fixed decisions
+- **Black only.** One dark theme, black background in every scene, no light mode or theme toggle. White and grey type.
+  Colour comes only from planets, illustrations and screenshots. Each scene differs by composition, not background.
+- Vite + plain TypeScript. GSAP (ScrollTrigger) and Lenis are installed. No UI framework.
+- All copy lives in `src/content.ts`.
+- Location: Pune, India. Character: a cartoon astronaut of Rishit, wearing glasses (photo: `public/portrait.jpg`).
+
+## Scenes
+1. Launch: huge name, waving astronaut, eyes follow the cursor. Scrolling zooms through the visor.
+2. Hello: short intro, photo in a porthole.
+3. I build systems: a satellite assembles: machine data → MQTT → MongoDB → MCP server → Aira.
+4. What I believe: a few big lines, e.g. "I don't trust ~~done~~. I trust checks."
+5. Based in Pune: city skyline, rocket passing.
+6. Selected work (sideways scroll): InvoiceIQ, CrewLoop, WhisperNet, Amoeba.
+7. Client work: FRIDA Health, Amulya Builders. Then "also built": RDox.
+8. Flight log: Dalnex, Smarrtif AI, education, skills.
+9. Contact: astronaut returns; email (with copy), GitHub, LinkedIn, X, resume.
+
+Navigation: bottom ruler shows position and jumps between scenes; header has Work, About, Contact, Resume.
+Case studies slide open over the page and keep a shareable URL (`work/case.html?p=<slug>` must still work).
+Phones and `prefers-reduced-motion`: a normal vertical page with the same content. No content may depend on animation.
+
+## Links (every project shows its live link; own projects also show GitHub)
+| Project | Live | GitHub |
+|---|---|---|
+| InvoiceIQ | https://invoiceiq-gamma.vercel.app | https://github.com/iamrishit8/invoice-iq |
+| CrewLoop | https://iamrishit8.github.io/crewloop/ and https://www.npmjs.com/package/crewloop | https://github.com/iamrishit8/crewloop |
+| WhisperNet | https://whispernet-ten.vercel.app | https://github.com/iamrishit8/whispernet (private repo: label "GitHub (private)") |
+| Amoeba | https://amoeba-ten.vercel.app | https://github.com/iamrishit8/amoeba |
+| RDox | https://rdox-theta.vercel.app | https://github.com/iamrishit8/rdox (private repo: label "GitHub (private)") |
+| FRIDA Health | https://fridahealth.org | none (client code is private) |
+| Amulya Builders | https://amulyaconstructions.com | none (client code is private) |
+
+## Facts to get right
+- Source of truth: `public/resume.pdf`, then each repo's README (read with `gh api`).
+- InvoiceIQ demo needs **no sign-up or access code** (current `limits` text is wrong). Free models, 50 requests a day shared.
+- CrewLoop: the 43% saving is versus running every agent on Opus. Versus a plain session it costs 1.85x with no better pass rate. Keep both.
+- Do not invent numbers, features or quotes.
+
+## Rules
+- Work on `main` only. Never create branches. Never force-push.
+- Commit after each feature; push to `origin main` at the end of the phase. `main` auto-deploys, so only push when
+  `npm run build` passes and the site is complete and usable.
+- Commit messages end with: `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`
+- Stage files by name. Never commit `2201D5B4-*.PNG` or `Claude outputs/`, and never delete them.
+- Verify in a real browser (playwright-core with `channel: 'chrome'`, installed outside the repo). Look at screenshots at
+  1280x800 and 390x844. Use `vite preview --host 127.0.0.1`. Stop only servers you started, and keep scripts under ~1 minute.
+
+## Phases (each one leaves a complete, deployable site)
+1. **Black foundation and content.** Black-only theme, all nine scenes as ordinary vertical sections with full content
+   and links, fact fixes, case-study slide-over.
+2. **Scroll experience.** Rounded stage, grain, starfield, pinned scene transitions, sideways work scene, ruler,
+   phone and reduced-motion fallback.
+3. **Illustrations.** Astronaut (inline SVG), visor zoom, satellite pipeline, Pune skyline and rocket, contact return.
+4. **Polish and QA.** Retake outdated screenshots (1440x900 WebP), keyboard and focus, link check, performance,
+   social preview tags and image, README.
+
+## Progress
+- [x] Phase 0: `main` is the default and only branch; dependencies installed.
+- [ ] Phase 1
+- [ ] Phase 2
+- [ ] Phase 3
+- [ ] Phase 4

@@ -97,6 +97,7 @@ h1 { font-size: clamp(3.5rem, min(11vw, 17vh), 9rem); }
 .scene--contact { text-align: center; }
 .scene--contact .lead { margin-inline: auto; }
 .scene--contact .actions { justify-content: center; }
+.scene--contact .scene__in > p { margin-inline: auto; }
 .scene--contact .email { font: 550 clamp(1.05rem, 4.4vw, 2.6rem) var(--head); margin: 3rem auto 1.25rem; max-width: none; }
 
 .split { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1.5rem 2rem; align-content: start; }
@@ -159,7 +160,7 @@ figcaption { color: var(--soft); font-size: 0.92rem; margin-top: 0.6rem; }
 .grain { position: fixed; inset: 0; z-index: 16; pointer-events: none; opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .frame-edge { display: none; }
-.stage { --inset: 10px; --head-h: 65px; --ruler-h: 0px; --avail: calc(100vh - 2 * var(--inset) - var(--head-h) - var(--ruler-h)); }
+.stage { --inset: 10px; --head-h: 65px; --ruler-h: 48px; --avail: calc(100vh - 2 * var(--inset) - var(--head-h) - var(--ruler-h)); }
 @supports (height: 100svh) { .stage { --avail: calc(100svh - 2 * var(--inset) - var(--head-h) - var(--ruler-h)); } }
 .stage body { padding: var(--inset) var(--inset) 0; }
 .stage .nav { top: var(--inset); }
@@ -171,15 +172,27 @@ figcaption { color: var(--soft); font-size: 0.92rem; margin-top: 0.6rem; }
 /* Fit a full scene into short screens. */
 .stage .scene { padding-block: clamp(36px, 8vh, 128px); }
 .stage .scene--launch { padding-block: 32px clamp(28px, 7vh, 88px); }
-.stage h1 { font-size: clamp(3rem, min(11vw, 15vh), 9rem); }
+.stage h1 { font-size: clamp(3rem, min(11vw, 14.5vh), 9rem); }
+.stage .launch__pitch { margin-top: clamp(0.8rem, 2.5vh, 1.5rem); max-width: 38ch; font-size: clamp(1.05rem, min(1rem + 0.8vw, 3vh), 1.5rem); }
+.stage .launch__now { margin-top: 0.4rem; }
+.stage .scene--launch .actions { margin-top: clamp(1rem, 3vh, 2rem); }
 .stage .huge { font-size: clamp(2.6rem, min(9vw, 16vh), 7rem); }
 .stage .pipe { margin-top: clamp(40px, 8vh, 96px); }
-.stage .creed { font-size: clamp(1.4rem, min(3.4vw, 5.6vh), 3.5rem); margin-top: clamp(0.8rem, 2.4vh, 1.5rem); }
-.stage .creed--first { font-size: clamp(1.9rem, min(5vw, 8.5vh), 5rem); }
+.stage .creed { font-size: clamp(1.4rem, min(3.4vw, 5.2vh), 3.5rem); margin-top: clamp(0.6rem, 2.4vh, 1.5rem); max-width: 30ch; }
+.stage .creed--first { font-size: clamp(1.9rem, min(5vw, 8.5vh), 5rem); max-width: 22ch; }
+.stage .porthole { width: min(100%, 420px, 62vh); }
 .stage .kicker { margin-bottom: clamp(0.5rem, 2vh, 2rem); }
 
 /* Pinned, scrubbed scroll. Lenis does the smoothing. */
 .motion { scroll-behavior: auto; }
+.ruler { display: none; }
+.stage .ruler { display: block; position: fixed; left: var(--inset); right: var(--inset); bottom: var(--inset); z-index: 12; height: var(--ruler-h); margin-inline: 12px; background: var(--bg); }
+.ruler ol { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 100%; background: repeating-linear-gradient(90deg, var(--soft) 0 1px, transparent 1px 11px) top / 100% 7px no-repeat; }
+.ruler li { display: grid; }
+.ruler a { display: flex; align-items: end; justify-content: center; padding-bottom: 9px; font: 500 0.7rem var(--head); font-stretch: 80%; color: var(--soft); text-decoration: none; }
+.ruler a:hover, .ruler a[aria-current] { color: var(--accent); }
+.ruler a:focus-visible { outline-offset: -3px; }
+.ruler__mark { position: absolute; top: 0; width: 2px; height: 18px; margin-left: -1px; background: var(--accent); pointer-events: none; }
 .motion .scene--launch { overflow: hidden; }
 .scene:focus { outline: none; }
 
@@ -189,6 +202,11 @@ figcaption { color: var(--soft); font-size: 0.92rem; margin-top: 0.6rem; }
 .motion .is-sideways .features { flex: 1; min-height: 0; display: flex; gap: calc(var(--gutter) + max(0px, (100vw - 1180px) / 2)); margin-top: clamp(12px, 2.5vh, 40px); }
 .motion .is-sideways .feature { flex: 0 0 100%; align-content: center; }
 .motion .is-sideways .feature:nth-child(even) .frame { order: 2; }
+/* Tighter on short windows, so a whole project still fits. */
+.motion .is-sideways .big { font-size: clamp(1.75rem, min(1.2rem + 3.2vw, 6.5vh), 3.75rem); }
+.motion .is-sideways .feature { font-size: clamp(0.95rem, 2.45vh, 1.0625rem); line-height: 1.55; }
+.motion .is-sideways .points { gap: clamp(0.25rem, 1vh, 0.6rem); margin-top: clamp(0.5rem, 1.7vh, 1.1rem); }
+.motion .is-sideways .stack { margin-block: clamp(0.5rem, 1.7vh, 1.1rem) 0.25rem; }
 
 /* A case study over the homepage. */
 html:has(dialog[open]) { overflow: hidden; }

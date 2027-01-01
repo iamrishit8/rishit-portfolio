@@ -1,6 +1,7 @@
 import { initCasePanel } from './casePanel';
 import { esc, external, logo } from './common';
-import { initScroll } from './scroll';
+import { initRuler } from './ruler';
+import { initScroll, sceneTop } from './scroll';
 import { initStage } from './stage';
 import { experience, projects, scenes, site, skills, type Project } from './content';
 
@@ -152,4 +153,5 @@ copy.addEventListener('click', async () => {
 
 initStage();
 initCasePanel(root);
+initRuler(sceneTop);
 initScroll();

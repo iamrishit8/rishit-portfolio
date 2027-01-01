@@ -376,3 +376,16 @@ export const scenes = {
     resume: 'Resume',
   },
 };
+
+/** Names on the position ruler, in page order. Each key matches a section id. */
+export const ruler: [keyof typeof scenes, string][] = [
+  ['launch', 'Launch'],
+  ['hello', 'Hello'],
+  ['systems', 'Systems'],
+  ['beliefs', 'Beliefs'],
+  ['pune', 'Pune'],
+  ['work', 'Work'],
+  ['clients', 'Clients'],
+  ['log', 'Log'],
+  ['contact', 'Contact'],
+];

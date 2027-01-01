@@ -73,10 +73,10 @@ export const projects: Project[] = [
       'On 10 real pharmacy invoices, 6 were fully correct.',
     ],
     limits:
-      'A sum can agree with itself and still be wrong, so passing the check does not prove the values match the paper. The live demo needs an access code because everyone shares 50 free model requests a day.',
+      'A sum can agree with itself and still be wrong, so passing the check does not prove the values match the paper. The live demo needs no sign-up or access code, but everyone shares 50 free model requests a day. Use public or made-up invoices only, because free model hosts may keep what they receive.',
     links: [
       { label: 'Live demo', href: 'https://invoiceiq-gamma.vercel.app' },
-      { label: 'Source', href: 'https://github.com/iamrishit8/invoice-iq' },
+      { label: 'GitHub', href: 'https://github.com/iamrishit8/invoice-iq' },
     ],
     shots: [
       { file: 'review.webp', caption: 'An invoice whose total does not add up, held for review.' },
@@ -110,13 +110,16 @@ export const projects: Project[] = [
       title: 'Code decides, not the model',
       body: 'Stage order and the pass mark live in hooks and scripts. A model that decides it is done still cannot skip the tester or raise its own score.',
     },
-    results: ['Routing cost 43% less than all-Opus with the same pass rate, measured over 30 live sessions.'],
+    results: [
+      'Routing cost 43% less than running every agent on Opus, with the same pass rate, measured over 30 live sessions.',
+      'Against a plain session it cost 1.85 times as much and passed no more tasks.',
+    ],
     limits:
       'Early release, tried on small tasks on macOS. Compared with a plain session it costs more and passed no more tasks, so the reason to use it is the enforced checks.',
     links: [
+      { label: 'Live docs', href: 'https://iamrishit8.github.io/crewloop/' },
       { label: 'npm', href: 'https://www.npmjs.com/package/crewloop' },
-      { label: 'Docs', href: 'https://iamrishit8.github.io/crewloop/' },
-      { label: 'Source', href: 'https://github.com/iamrishit8/crewloop' },
+      { label: 'GitHub', href: 'https://github.com/iamrishit8/crewloop' },
     ],
     shots: [
       { file: 'loop.webp', caption: 'The six stages and the task tiers.' },
@@ -152,7 +155,8 @@ export const projects: Project[] = [
     results: ['901 tests in 56 suites passed against a real MongoDB on 31 December 2026.'],
     limits: 'Text is moderated. Photos, videos, voice notes and direct messages are not checked yet.',
     links: [
-      { label: 'Live site', href: 'https://whispernet-ten.vercel.app/' },
+      { label: 'Live site', href: 'https://whispernet-ten.vercel.app' },
+      { label: 'GitHub (private)', href: 'https://github.com/iamrishit8/whispernet' },
     ],
     shots: [
       { file: 'feed.webp', caption: 'The campus feed, with sample data.' },
@@ -189,8 +193,8 @@ export const projects: Project[] = [
     },
     results: ['Against the TypeScript compiler: 97.7% import precision and 100% recall of files broken by a change.'],
     links: [
-      { label: 'Live site', href: 'https://amoeba-ten.vercel.app/' },
-      { label: 'Source', href: 'https://github.com/iamrishit8/amoeba' },
+      { label: 'Live site', href: 'https://amoeba-ten.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/iamrishit8/amoeba' },
     ],
     shots: [
       { file: 'orientation.webp', caption: 'Summary, size and a map of the codebase.' },
@@ -270,13 +274,16 @@ export const projects: Project[] = [
     built: [
       'Topics split into parts and pages, from C++ and Python to networking and system design.',
       'A single build script that writes static pages, the sidebar and the search index.',
-      'Light and dark themes, with a self-hosted font and no third-party requests.',
+      'Light and dark themes, with a self-hosted font.',
     ],
     decision: {
       title: 'One script instead of a framework',
       body: 'The site is text and diagrams. A small build script keeps the browser free of runtime dependencies.',
     },
-    links: [],
+    links: [
+      { label: 'Live site', href: 'https://rdox-theta.vercel.app' },
+      { label: 'GitHub (private)', href: 'https://github.com/iamrishit8/rdox' },
+    ],
     shots: [
       { file: 'home.webp', caption: 'Topics.' },
       { file: 'page.webp', caption: 'The networking guide.' },

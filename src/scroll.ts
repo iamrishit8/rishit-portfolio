@@ -44,9 +44,9 @@ export function goTo(y: number, immediate = false) {
 }
 
 /** Pins a scene and scrubs a timeline over `length` screens. Returns nothing if the scene is too tall to pin. */
-function pin(el: HTMLElement, length: number, vars: ScrollTrigger.Vars = {}) {
+function pin(el: HTMLElement, length: number) {
   if (el.offsetHeight > available() + 2) return;
-  return gsap.timeline({
+  const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: el,
@@ -56,9 +56,11 @@ function pin(el: HTMLElement, length: number, vars: ScrollTrigger.Vars = {}) {
       scrub: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
-      ...vars,
     },
   });
+  // A pinned scene's own box moves with the scroll, so jumps use where its pin starts.
+  stops.set(el.id, () => tl.scrollTrigger!.start);
+  return tl;
 }
 
 /** Scene 1: fly into the visor. Until the astronaut exists, into the middle of the art. */
@@ -89,6 +91,49 @@ function launch(el: HTMLElement) {
     { opacity: 0 },
     { opacity: 1, ease: 'none', scrollTrigger: { trigger: next, start: 'top 65%', end: 'top 20%', scrub: true } },
   );
+}
+
+/*
+ * Selected work travels sideways, one project to a screen, resting on each. If a panel is too tall
+ * for the window, the four stay stacked.
+ */
+function sideways(el: HTMLElement) {
+  const track = el.querySelector<HTMLElement>('[data-track]')!;
+  const panels = [...track.children] as HTMLElement[];
+  el.classList.add('is-sideways');
+  const room = track.clientHeight;
+  if (panels.some((p) => (p.lastElementChild as HTMLElement).offsetHeight > room)) {
+    el.classList.remove('is-sideways');
+    return;
+  }
+
+  const rest = 0.5;
+  const total = (panels.length - 1) * (1 + rest) + rest;
+  const tl = pin(el, total * 0.8);
+  if (!tl) {
+    el.classList.remove('is-sideways');
+    return;
+  }
+  const step = () => panels[1].offsetLeft - panels[0].offsetLeft;
+  panels.slice(1).forEach((_, i) => tl.to(track, { x: () => -(i + 1) * step(), duration: 1 }, `+=${rest}`));
+  tl.to({}, { duration: rest });
+
+  const st = tl.scrollTrigger!;
+  /** The scroll position that rests on a panel. */
+  const at = (i: number) => st.start + (i ? (i * (1 + rest) + rest / 2) / total : 0) * (st.end - st.start);
+
+  // A focused link in a panel off to the side brings its panel in.
+  const onFocus = (e: FocusEvent) => {
+    const i = panels.findIndex((p) => p.contains(e.target as Node));
+    if (i >= 0 && (e.target as Element).matches(':focus-visible')) requestAnimationFrame(() => goTo(at(i), true));
+  };
+  track.addEventListener('focusin', onFocus);
+
+  // Runs when the context is reverted.
+  return () => {
+    track.removeEventListener('focusin', onFocus);
+    el.classList.remove('is-sideways');
+  };
 }
 
 /** Scenes fade up as they arrive and recede as they leave. */
@@ -130,18 +175,27 @@ function reveal(el: HTMLElement, selector: string, length: number) {
   stops.set(el.id, () => st.end - 1);
 }
 
-function build() {
+let undo: (() => void) | undefined;
+
+function clear() {
+  context?.revert();
+  context = undefined;
+  undo?.();
+  undo = undefined;
   stops = new Map();
+}
+
+function build() {
   context = gsap.context(() => {
     const all = scenes();
     // In page order, so each pin's extra height is known to the ones after it.
     all.forEach((el, i) => {
       if (el.id === 'launch') {
         launch(el);
-        if (el.parentElement!.classList.contains('pin-spacer')) stops.set('launch', () => 0);
       }
       if (el.id === 'systems') reveal(el, '[data-step]', 0.9);
       if (el.id === 'beliefs') reveal(el, '[data-line]', 0.9);
+      if (el.id === 'work') undo = sideways(el);
       fades(el, i, all.length - 1);
     });
   });
@@ -153,7 +207,7 @@ function rebuild() {
   if (!context || covered) return;
   const here = [...scenes()].reverse().find((el) => el.getBoundingClientRect().top <= headerBottom() + 4);
   const offset = here ? scrollY - sceneTop(here) : 0;
-  context.revert();
+  clear();
   build();
   if (here) goTo(sceneTop(here) + offset, true);
 }
@@ -170,9 +224,7 @@ function start() {
 }
 
 function stop() {
-  context?.revert();
-  context = undefined;
-  stops = new Map();
+  clear();
   gsap.ticker.remove(tick);
   lenis?.destroy();
   lenis = undefined;
@@ -184,6 +236,9 @@ export function goToHash(hash: string, immediate = false) {
   const el = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
   if (!el) return;
   goTo(el.matches('[data-scene]') ? sceneTop(el) : 0, immediate);
+  // As a native jump would: the next Tab continues from here.
+  el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
   return el;
 }
 
@@ -195,9 +250,6 @@ function links() {
     if (!el) return;
     e.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    // As a native jump would: the next Tab continues from here.
-    el.setAttribute('tabindex', '-1');
-    el.focus({ preventScroll: true });
   });
   addEventListener('hashchange', () => goToHash(location.hash));
 }
@@ -211,6 +263,7 @@ function followFocus() {
     requestAnimationFrame(() => {
       const scene = el.closest<HTMLElement>('[data-scene]')!;
       if (scene.id === 'launch') return goTo(0, true);
+      if (scene.classList.contains('is-sideways')) return;
       const box = el.getBoundingClientRect();
       const visible = box.top >= headerBottom() && box.bottom <= innerHeight - bottomSpace();
       const faded = Number(gsap.getProperty(el.closest('.scene__in')!, 'opacity')) < 0.95;
@@ -263,7 +316,7 @@ export function initScroll() {
   goToHash(location.hash, true);
   Promise.all([document.fonts.ready, loaded]).then(() => {
     if (context) {
-      context.revert();
+      clear();
       build();
     }
     // Lenis may not have seen the new height yet.

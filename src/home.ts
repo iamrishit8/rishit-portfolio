@@ -1,5 +1,6 @@
 import { initCasePanel } from './casePanel';
 import { esc, external, logo, scrollToHash } from './common';
+import { initStage } from './stage';
 import { experience, projects, scenes, site, skills, type Project } from './content';
 
 // Absolute, so links and images still resolve while a case study has changed the address bar.
@@ -148,5 +149,6 @@ copy.addEventListener('click', async () => {
   setTimeout(() => (copy.textContent = contact.copy), 2500);
 });
 
+initStage();
 initCasePanel(root);
 scrollToHash();

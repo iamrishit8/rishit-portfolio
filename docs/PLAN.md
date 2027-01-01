@@ -66,7 +66,7 @@ Phones and `prefers-reduced-motion`: a normal vertical page with the same conten
 ## Progress
 - [x] Phase 0: `main` is the default and only branch; dependencies installed.
 - [x] Phase 1: black theme, nine scenes, content fixes, case-study slide-over.
-- [ ] Phase 2
+- [x] Phase 2: stage, grain, starfield, scroll transitions, sideways work scene, ruler, fallbacks.
 - [ ] Phase 3
 - [ ] Phase 4
 
@@ -85,3 +85,19 @@ Phones and `prefers-reduced-motion`: a normal vertical page with the same conten
 - Deploy check (1 Jan 2027): Vercel reports success for pushes to `main`, but https://rishit-portfolio-psi.vercel.app
   (the repo's homepage URL) still serves the 30 Dec build. Probably the Vercel project's production branch is not `main`.
   This needs the Vercel dashboard. Until it is fixed, check with `vite preview`, not the live URL.
+
+## Notes for Phase 3 (from Phase 2)
+- `src/stage.ts` (frame, grain, stars), `src/scroll.ts` (GSAP and Lenis), `src/ruler.ts`. `html.stage` is set at
+  861x560 and up; `html.motion` only when that holds and reduced motion is off. Style illustrations for all three
+  cases: plain page, stage without motion, stage with motion.
+- Visor zoom: put the astronaut in `[data-art="launch"]` and mark the visor `data-visor`. `launch()` in `scroll.ts`
+  scales the art around that element's centre to 9x and fades it. It measures once per build, so the visor must
+  have its size at build time (inline SVG with a `viewBox`). Keep pointer-driven eye movement on inner elements,
+  not on the art box that GSAP transforms.
+- A scene is pinned only if it fits between the header and the ruler. Keep every full scene within that at 1280x650
+  (517px tall), or it silently loses its pin. Check `.pin-spacer > [data-scene]` lists launch, systems, beliefs, work.
+- Satellite pipeline: `reveal()` already pins `#systems` and steps through `[data-step]`. Extend that timeline.
+  A ruler jump lands at the end of the pin, so the end state must be the assembled one. Without motion, draw it assembled.
+- Pune and contact are not pinned; they only fade. The rocket and astronaut must not be needed to read them.
+- Anything built inside `build()` is reverted and rebuilt on resize. Never fade with `autoAlpha` or `visibility`,
+  which would take links out of the tab order.
